@@ -11,7 +11,8 @@ const TEST_FOCUS=['Llegar a tiempo a la red después del saque.','Subir la altur
 function testSeed(){
   if(!testOn())return;
   const academy=TEST_ACADEMY,today=localDay(),have=new Set((state.directory||[]).filter(m=>m.academy===academy).map(m=>m.name));
-  if(TEST_PLAYERS.every(([n])=>have.has(n))){toast('La academia de pruebas ya tiene sus jugadores.');return}
+  const done=TEST_PLAYERS.every(([n])=>{const m=(state.directory||[]).find(x=>x.academy===academy&&x.name===n);return m&&Object.keys(state.checkins?.[m.id]?.coach||{}).length});
+  if(done){toast('La academia de pruebas ya tiene sus datos de ejemplo.');return}
   state.directory??=[];state.checkins??={};
   const coaches=(state.directory||[]).filter(m=>m.role==='Coach'&&m.academy===academy);
   for(const n of ['Coach Ana López','Coach Luis Medina'])if(!coaches.some(c=>c.name===n)&&!have.has(n)){const c={id:newMemberId(),role:'Coach',name:n,academy,phone:'',email:'',bio:'',photo:''};state.directory.push(c);coaches.push(c)}
@@ -21,9 +22,9 @@ function testSeed(){
   group.feePlayers??=[];
   const payments=['Pagado','Pagado','Pendiente','En revisión','Pagado','Pendiente','Pagado','Pagado','Pendiente','Pagado','Pagado','Pendiente'];
   TEST_PLAYERS.forEach(([name,rate,minor],i)=>{
-    if(have.has(name))return;
-    const id=newMemberId(),m={id,role:'Jugador',name,academy,phone:'',email:'',bio:'',photo:''};
-    state.directory.push(m);
+    let m=(state.directory||[]).find(x=>x.academy===academy&&x.role==='Jugador'&&x.name===name);
+    if(!m){m={id:newMemberId(),role:'Jugador',name,academy,phone:'',email:'',bio:'',photo:''};state.directory.push(m)}
+    const id=m.id;
     const athlete=athleteFor(m);
     athlete.goals=[{id:Date.now()+i,title:['Construir un segundo saque confiable','Ganar consistencia desde el fondo','Mejorar la volea','Subir el nivel de juego en torneo'][i%4],detail:'',progress:[25,40,60,75,15,50][i%6]}];
     // Asistencia de las últimas 5 semanas (lunes, miércoles y viernes), con ritmo distinto por jugador.
@@ -41,7 +42,7 @@ function testSeed(){
       athlete.reviews??={};athlete.reviews[day]={good:e.good||'',focus:e.missing||''};
     }
     // Mensualidad: mes pasado pagado casi para todos; este mes variado.
-    const ledger={id,code:'PR'+String(1000+i*37).slice(0,4),months:{}};
+    const ledger=group.feePlayers.find(l=>l.id===id)||{id,code:'PR'+String(1000+i*37).slice(0,4),months:{}};group.feePlayers=group.feePlayers.filter(l=>l.id!==id);
     ledger.months[prev]={amount:1800,payment:i===3?'Pendiente':'Pagado'};
     ledger.months[cur]={amount:1800,payment:payments[i]};
     group.feePlayers.push(ledger);
