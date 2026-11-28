@@ -76,10 +76,27 @@ function testSheetOpen(){
         if(data.pl.trim())await ask('Jugador',data.pl.trim());
       }catch(e){toast((e&&e.message)||'No se pudo crear un código.');return false}
       if(!rows.length){toast('Escribe al menos un nombre.');return false}
-      const url=location.origin+location.pathname,text=['HOJA DE CÓDIGOS · '+TEST_ACADEMY,'Entrar en: '+url,'',...rows.map(r=>`${r[0]} · ${r[1]}${r[2]?' (hijo(a): '+r[2]+')':''}: ${r[3]}`)].join('\n');
-      setTimeout(()=>modal('Hoja de códigos',`<p class="full hint">Cada código sirve una sola vez. Cópiala y guárdala; los códigos no vuelven a mostrarse completos si los pierdes (puedes crear otros).</p><textarea class="full" rows="${rows.length+4}" readonly>${esc(text)}</textarea><div class="full"><button type="button" class="btn lime" id="ts-copy">Copiar hoja</button></div>`,null),150);
-      setTimeout(()=>{const b=$('#ts-copy');if(b)b.onclick=()=>navigator.clipboard.writeText(text).then(()=>toast('Hoja copiada'),()=>toast('No se pudo copiar.'))},400);
+      testSheetResult(rows);
     },'Crear códigos');
+}
+// Resultado de «Hoja de códigos»: una tarjeta por persona, con su código grande y botones para copiar o mandar por WhatsApp.
+function testInviteText(row){
+  const [role,label,child,code]=row,url=location.origin+location.pathname;
+  const name=String(label).replace(/^Tutor:\s*/,''),first=name.split(' ')[0]||'';
+  const why=role==='Tutor'&&child?`para que sigas el avance de ${child.split(' ')[0]}`:role==='Coach'?'como coach':'para entrenar';
+  return `Hola${first?' '+first:''}, te invitamos a CORDA ${why}. Entra a ${url}, elige «${role}» y escribe este código de acceso al crear tu cuenta: ${code}. Es de un solo uso y vence en 30 días.`;
+}
+function testSheetResult(rows){
+  const sheet=['HOJA DE CÓDIGOS · '+TEST_ACADEMY,'Entrar en: '+location.origin+location.pathname,'',...rows.map(r=>`${r[0]} · ${String(r[1]).replace(/^Tutor:\s*/,'')}${r[2]?' (hijo(a): '+r[2]+')':''}: ${r[3]}`)].join('\n');
+  const card=(r,n)=>`<article class="sheet-card"><div class="sheet-top"><span class="badge">${esc(r[0])}</span><b>${esc(String(r[1]).replace(/^Tutor:\s*/,''))}</b></div>${r[2]?`<small class="muted">Hijo(a): ${esc(r[2])}</small>`:''}<div class="sheet-code" aria-label="Código de acceso">${esc(r[3])}</div><div class="sheet-actions"><button type="button" class="btn small lime" data-sheet-wa="${n}">Enviar por WhatsApp</button><button type="button" class="btn small light" data-sheet-msg="${n}">Copiar mensaje</button><button type="button" class="btn small light" data-sheet-code="${n}">Copiar código</button></div></article>`;
+  setTimeout(()=>{
+    modal('Códigos listos',`<p class="full hint">Cada código sirve una sola vez y vence en 30 días. Mándalos uno por uno: el mensaje ya viene escrito. Si pierdes uno, puedes crear otro.</p><div class="full sheet-list">${rows.map(card).join('')}</div><div class="full"><button type="button" class="btn light" id="ts-copy">Copiar toda la hoja</button></div>`,null);
+    const m=$('#modal'),copy=(text,ok)=>navigator.clipboard.writeText(text).then(()=>toast(ok),()=>toast('No se pudo copiar.'));
+    m.querySelectorAll('[data-sheet-wa]').forEach(b=>b.onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(testInviteText(rows[+b.dataset.sheetWa])),'_blank','noopener,noreferrer'));
+    m.querySelectorAll('[data-sheet-msg]').forEach(b=>b.onclick=()=>copy(testInviteText(rows[+b.dataset.sheetMsg]),'Mensaje copiado'));
+    m.querySelectorAll('[data-sheet-code]').forEach(b=>b.onclick=()=>copy(rows[+b.dataset.sheetCode][3],'Código copiado'));
+    if($('#ts-copy'))$('#ts-copy').onclick=()=>copy(sheet,'Hoja copiada');
+  },150);
 }
 function testToolsCard(){
   if(!testOn())return '';
