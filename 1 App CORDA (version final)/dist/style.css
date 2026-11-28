@@ -1724,3 +1724,10 @@ a.welcome-footer__item:hover,button.welcome-footer__item:hover{color:var(--ink);
 .lockcard .lock-points li{position:relative;padding-left:22px;font-size:.95rem}
 .lockcard .lock-points li::before{content:"✓";position:absolute;left:0;color:#1E6B4F;font-weight:700}
 .lockcard .lock-ask{margin:0;font-size:.9rem;color:var(--ink-soft,#41584d)}
+
+/* Nota rápida: el contenido ocupa todo el ancho de la ventana (antes se apretaba en media columna) */
+.quick-modal .quick-head,.quick-modal .quick-dots,.quick-modal .quick-stage{grid-column:1/-1}
+/* Mensualidades de la academia: círculo del mes, lleno si todos pagaron y proporcional si pagó una parte */
+.fee-dot.half{background:conic-gradient(var(--lima) calc(var(--p)*1%),transparent 0);border-color:var(--lima)}
+.paid-names{margin:var(--space-3) 0 0;color:var(--ink-muted);line-height:1.5}
+.paid-names b{color:var(--ink)}

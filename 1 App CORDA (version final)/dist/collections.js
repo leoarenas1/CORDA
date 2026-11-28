@@ -58,9 +58,19 @@ function collectionsPage(){
       :r.status==='En revisión'?`<button class="btn small" data-open-fees="${id}">Revisar comprobante</button>`:'';
     return `<li class="collect-row"><div class="collect-who">${avatar(r.member)}<div><b>${esc(r.member.name)}</b><small>${r.amount?mxn(r.amount):'Sin importe definido'}${ago&&r.status==='Pendiente'?' · '+ago:''}</small></div></div><div class="collect-state">${badge}</div><div class="collect-actions">${actions}<button class="link" data-open-fees="${id}">Ver pagos</button></div></li>`;
   };
+  const year=Number(key.slice(0,4));
+  const monthCards=Array.from({length:12},(_,i)=>{
+    const k=year+'-'+String(i+1).padStart(2,'0'),rs=players.map(m=>collectRow(m,k)),n=rs.length;
+    const ok=rs.filter(r=>r.status==='Pagado').length,has=rs.some(r=>r.status!=='Sin registro');
+    const pct=has&&n?Math.round(ok/n*100):0,cls=!has?'':ok===n&&n?'paid':ok?'half':'';
+    const note=!has?'Sin registro':ok===n&&n?'Todos pagaron':ok+' de '+n+' pagaron';
+    return `<button data-collect-month="${k}" aria-pressed="${k===key}"><span class="fee-dot ${cls}" style="--p:${pct}" aria-hidden="true">${cls==='paid'?'✓':''}</span><span><b>${dateLabel(k+'-01',{month:'long'})}</b><small>${note}</small></span></button>`;
+  }).join('');
+  const paidNames=paid.map(r=>String(r.member.name).trim().split(/\s+/).slice(0,2).join(' ')).sort((x,y)=>x.localeCompare(y));
   return heading('Pagos','Mensualidades de tu academia · MXN')+payTabs()+
     `<section class="card"><div class="private-week"><button class="link" data-collect-shift="-1" aria-label="Mes anterior">← Anterior</button><div><small class="eyebrow">Mensualidad de</small><h2 class="month-name">${dateLabel(key+'-01',{month:'long',year:'numeric'})}</h2>${key!==current?'<button class="link" id="collect-today">Mes actual</button>':''}</div><button class="link" data-collect-shift="1" aria-label="Mes siguiente">Siguiente →</button></div>
-    <div class="private-totals"><div><small>Cobrado</small><b>${mxn(sum(paid))}</b></div><div><small>Por cobrar</small><b>${mxn(sum(open)+sum(review))}</b></div><div><small>Al corriente</small><b>${paid.length} de ${rows.length}</b></div></div></section>`+
+    <div class="private-totals"><div><small>Cobrado</small><b>${mxn(sum(paid))}</b></div><div><small>Por cobrar</small><b>${mxn(sum(open)+sum(review))}</b></div><div><small>Al corriente</small><b>${paid.length} de ${rows.length}</b></div></div>${paidNames.length?`<p class="paid-names"><b>Ya pagaron:</b> ${paidNames.map(esc).join(', ')}.</p>`:''}</section>`+
+    (rows.length?`<section class="card"><div class="row"><h2>Año ${year}</h2><div><button class="link" data-collect-shift="-12" aria-label="Año anterior">←</button><button class="link" data-collect-shift="12" aria-label="Año siguiente">→</button></div></div><p class="hint">Círculo lleno: todos pagaron. A medias: pagó una parte. Toca un mes para ver quién pagó.</p><div class="fee-months">${monthCards}</div></section>`:'')+
     (rows.length?`<section class="card"><div class="row"><h2>Jugadores</h2>${open.length?`<span class="badge clay">${open.length} por cobrar</span>`:'<span class="badge">Todos al corriente</span>'}</div><ul class="collect-list">${sorted.map(line).join('')}</ul><p class="hint">El recordatorio se abre en tu WhatsApp con el mensaje ya escrito; tú decides si lo envías. Para jugadores menores, guarda el WhatsApp de su tutor en la ficha.</p></section>`
       :'<section class="card"><h2>Aún no hay jugadores</h2><p class="hint">Añade jugadores en la pestaña «Jugadores» para llevar sus mensualidades.</p></section>');
 }
@@ -68,6 +78,7 @@ function bindCollections(){
   document.querySelectorAll('[data-pay-tab]').forEach(b=>b.onclick=()=>{payTab=b.dataset.payTab;render();window.scrollTo(0,0)});
   if(role!=='Coach'||page!=='private-payments'||payTab!=='mensualidades')return;
   document.querySelectorAll('[data-collect-shift]').forEach(b=>b.onclick=()=>{feeMonth=shiftMonthKey(feeMonth||localDay().slice(0,7),Number(b.dataset.collectShift));render()});
+  document.querySelectorAll('[data-collect-month]').forEach(b=>b.onclick=()=>{feeMonth=b.dataset.collectMonth;render()});
   if($('#collect-today'))$('#collect-today').onclick=()=>{feeMonth=localDay().slice(0,7);render()};
   const find=id=>academyPlayers(actor().academy).find(m=>m.id===id);
   document.querySelectorAll('[data-open-fees]').forEach(b=>b.onclick=()=>{rosterDetail=b.dataset.openFees;page='student-fees';render();window.scrollTo(0,0)});
