@@ -51,7 +51,7 @@ function collectionsPage(){
   const sorted=[...rows].sort((a,b)=>order[a.status]-order[b.status]||a.member.name.localeCompare(b.member.name));
   const line=r=>{
     const phone=phoneDigits(r.member.phone),id=esc(r.member.id);
-    const badge=r.status==='Pagado'?'<span class="badge">✓ Pagado</span>':r.status==='En revisión'?'<span class="badge gray">◷ En revisión</span>':r.status==='Pendiente'?'<span class="badge clay">Pendiente</span>':'<span class="badge gray">Sin registro</span>';
+    const badge=`<span class="fee-dot collect-dot ${r.status==='Pagado'?'paid':r.status==='En revisión'?'review':''}" role="img" aria-label="${esc(r.status)}" title="${esc(r.status)}">${r.status==='Pagado'?'✓':r.status==='En revisión'?'◷':''}</span>`;
     const ago=remindAgo(r.row.remindedAt);
     const actions=r.status==='Pendiente'
       ?(phone?`<button class="btn small lime" data-remind="${id}">Recordar por WhatsApp ↗</button>`:`<button class="btn small light" data-add-phone="${id}">Añadir WhatsApp</button>`)+`<button class="link" data-copy-remind="${id}">Copiar mensaje</button>`
@@ -66,10 +66,9 @@ function collectionsPage(){
     const note=!has?'Sin registro':ok===n&&n?'Todos pagaron':ok+' de '+n+' pagaron';
     return `<button data-collect-month="${k}" aria-pressed="${k===key}"><span class="fee-dot ${cls}" style="--p:${pct}" aria-hidden="true">${cls==='paid'?'✓':''}</span><span><b>${dateLabel(k+'-01',{month:'long'})}</b><small>${note}</small></span></button>`;
   }).join('');
-  const paidNames=paid.map(r=>String(r.member.name).trim().split(/\s+/).slice(0,2).join(' ')).sort((x,y)=>x.localeCompare(y));
   return heading('Pagos','Mensualidades de tu academia · MXN')+payTabs()+
     `<section class="card"><div class="private-week"><button class="link" data-collect-shift="-1" aria-label="Mes anterior">← Anterior</button><div><small class="eyebrow">Mensualidad de</small><h2 class="month-name">${dateLabel(key+'-01',{month:'long',year:'numeric'})}</h2>${key!==current?'<button class="link" id="collect-today">Mes actual</button>':''}</div><button class="link" data-collect-shift="1" aria-label="Mes siguiente">Siguiente →</button></div>
-    <div class="private-totals"><div><small>Cobrado</small><b>${mxn(sum(paid))}</b></div><div><small>Por cobrar</small><b>${mxn(sum(open)+sum(review))}</b></div><div><small>Al corriente</small><b>${paid.length} de ${rows.length}</b></div></div>${paidNames.length?`<p class="paid-names"><b>Ya pagaron:</b> ${paidNames.map(esc).join(', ')}.</p>`:''}</section>`+
+    <div class="private-totals"><div><small>Cobrado</small><b>${mxn(sum(paid))}</b></div><div><small>Por cobrar</small><b>${mxn(sum(open)+sum(review))}</b></div><div><small>Al corriente</small><b>${paid.length} de ${rows.length}</b></div></div></section>`+
     (rows.length?`<section class="card"><div class="row"><h2>Año ${year}</h2><div><button class="link" data-collect-shift="-12" aria-label="Año anterior">←</button><button class="link" data-collect-shift="12" aria-label="Año siguiente">→</button></div></div><p class="hint">Círculo lleno: todos pagaron. A medias: pagó una parte. Toca un mes para ver quién pagó.</p><div class="fee-months">${monthCards}</div></section>`:'')+
     (rows.length?`<section class="card"><div class="row"><h2>Jugadores</h2>${open.length?`<span class="badge clay">${open.length} por cobrar</span>`:'<span class="badge">Todos al corriente</span>'}</div><ul class="collect-list">${sorted.map(line).join('')}</ul><p class="hint">El recordatorio se abre en tu WhatsApp con el mensaje ya escrito; tú decides si lo envías. Para jugadores menores, guarda el WhatsApp de su tutor en la ficha.</p></section>`
       :'<section class="card"><h2>Aún no hay jugadores</h2><p class="hint">Añade jugadores en la pestaña «Jugadores» para llevar sus mensualidades.</p></section>');
