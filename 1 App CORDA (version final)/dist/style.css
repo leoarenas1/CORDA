@@ -1730,3 +1730,10 @@ a.welcome-footer__item:hover,button.welcome-footer__item:hover{color:var(--ink);
 /* Mensualidades de la academia: círculo del mes, lleno si todos pagaron y proporcional si pagó una parte */
 .fee-dot.half{background:conic-gradient(var(--lima) calc(var(--p)*1%),transparent 0);border-color:var(--lima)}
 .collect-dot{width:32px;height:32px;font-size:18px}
+/* Tarjeta del dueño: foto de fondo (complejo de canchas con gradas, Unsplash/Marius Kriz),
+   con degradado verde a la izquierda para que el texto se lea y un marco leve como el de las tarjetas de la vista de jugador */
+:is(.shell main,main) .card.own-photo{--ink:#F4EFE3;--ink-muted:#E3EEE6;color:#F4EFE3;position:relative;overflow:hidden;isolation:isolate;background:#0F3B2C;border:1px solid rgba(244,239,227,.22)}
+:is(.shell main,main) .card.own-photo::before{content:"";position:absolute;inset:0;z-index:-2;background:url(assets/director-fondo.jpg) center 55%/cover no-repeat}
+:is(.shell main,main) .card.own-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,42,31,.94) 0%,rgba(10,42,31,.78) 50%,rgba(10,42,31,.25) 100%)}
+:is(.shell main,main) .card.own-photo :is(h2,.eyebrow){color:#F4EFE3}
+:is(.shell main,main) .card.own-photo .hint{color:#E3EEE6}
