@@ -332,3 +332,22 @@ document.addEventListener('change',async e=>{
   }catch(er){toast(er.message||'No se pudo cargar la foto.')}
 });
 document.addEventListener('click',e=>{if(e.target.closest?.('#my-photo-remove'))setMyPhoto('')});
+
+// ---------- Portada del perfil: la foto rectangular junto al círculo de la foto de perfil (solo en este dispositivo) ----------
+document.addEventListener('change',async e=>{
+  if(e.target?.id!=='my-cover'||!e.target.files[0])return;
+  try{
+    const source=await readImage(e.target.files[0]);
+    const img=new Image();img.src=source;await img.decode();
+    const W=1200,H=400,canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+    const ratio=W/H,cw=Math.min(img.width,img.height*ratio),ch=cw/ratio;
+    canvas.getContext('2d').drawImage(img,(img.width-cw)/2,(img.height-ch)/2,cw,ch,0,0,W,H);
+    const me=actor();if(!me)return;
+    me.cover=canvas.toDataURL('image/jpeg',0.8);save();render();toast('Portada actualizada.');
+  }catch(er){toast(er.message||'No se pudo cargar la foto.')}
+});
+document.addEventListener('click',e=>{
+  if(!e.target.closest?.('#my-cover-remove'))return;
+  const me=actor();if(!me)return;
+  delete me.cover;save();render();toast('Portada quitada.');
+});

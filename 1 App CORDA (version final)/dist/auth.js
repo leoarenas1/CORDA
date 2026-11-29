@@ -299,7 +299,7 @@ function cloudSnapshot(){
   const p=role==='Jugador'?state.profile:actor();
   if(!p?.memberId)return null;
   // Sin foto (llega en la fase C) ni evaluaciones mensuales (viven en items, las escribe el coach).
-  const {photo,monthlyReviews,...profile}=p;
+  const {photo,cover,monthlyReviews,...profile}=p;
   return {name:String(p.name||'').trim(),academy:String(p.academy||'').trim(),details:{memberId:p.memberId,profile,consent:state.consent||null}};
 }
 
