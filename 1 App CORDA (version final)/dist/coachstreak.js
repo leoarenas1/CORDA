@@ -38,16 +38,13 @@ function coachStreakCard(members){
   const label=st.cur===1?'día seguido':'días seguidos';
   const week=st.week.map(w=>`<span class="cs-day${w.ok?' is-ok':''}${w.today?' is-today':''}" title="${esc(dateLabel(w.d,{weekday:'long',day:'numeric',month:'long'}))}"><i></i><small>${w.label}</small></span>`).join('');
   const msg=late.length?`Falta dar seguimiento a ${late.slice(0,2).map(m=>esc(String(m.name).split(' ')[0])).join(' y ')}${late.length>2?' y '+(late.length-2)+' más':''}.`:'Todos tus jugadores están al día. Buen trabajo.';
-  const hint=st.doneToday?'Hoy ya sumaste tu día.':st.cur?'Deja una nota hoy para no perder tu racha.':'Deja una nota hoy para empezar tu racha.';
+  const today=localDay(),doneN=members.filter(m=>quickDone(m.id,today)).length;
+  const hint=(st.doneToday?'Hoy ya sumaste tu día':st.cur?'Deja una nota hoy para no perder tu racha':'Deja una nota hoy para empezar tu racha')+` · ${doneN} de ${members.length} con nota hoy.`;
   return `<section class="card coach-streak"><div class="cs-ring"><div class="well-ring is-${pct>=80?'ok':pct>=40?'mid':'low'}" style="--score:${pct}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring-bg" cx="50" cy="50" r="44"/><circle class="ring-fg" cx="50" cy="50" r="44" pathLength="100"/></svg><div class="cs-ring-text"><b>${done.length}</b><small>de ${members.length}</small></div></div></div>
     <div class="cs-body"><small class="eyebrow">Jugadores al día · últimos 7 días</small><h2>${esc(msg)}</h2>
     <div class="cs-streak"><span class="cs-flame${st.cur?' is-lit':''}">${FLAME_SVG}</span><b>${st.cur}</b><span>${label}${st.best>st.cur?` · tu récord: ${st.best}`:''}</span></div>
     <div class="cs-week" aria-hidden="true">${week}</div><p class="hint">${hint}</p></div>
-    <button class="btn lime cs-cta" id="home-catchup">${late.length?'Ponerme al día':'Repasar notas'}</button></section>`;
-}
-function coachStreakBind(){
-  const b=document.getElementById('home-catchup');
-  if(b)b.onclick=()=>{const m=quickPending(localDay())[0]||coachUpToDate(academyPlayers(actor().academy)).late[0];quickNote(m?.id)};
+    <button class="btn lime cs-cta" id="home-quick">${doneN<members.length?'Nota rápida':'Repasar notas'}</button></section>`;
 }
 function coachCelebrate(){
   const st=coachStreak();if(!st.cur||typeof showStreakCelebration!=='function')return;
