@@ -100,7 +100,7 @@ function testSheetResult(rows){
 }
 function testToolsCard(){
   if(!testOn())return '';
-  return `<section class="card own-cta"><div><small class="eyebrow">Solo para pruebas</small><h2>Academia de pruebas</h2><p class="hint">Carga jugadores, asistencia, notas y mensualidades de ejemplo, y crea los códigos para quienes van a probar.</p></div><div class="own-actions"><button class="btn lime" id="ts-seed">Cargar datos de ejemplo</button><button class="btn light" id="ts-sheet">Hoja de códigos</button></div></section>`;
+  return `<section class="card own-cta test-bar"><small class="eyebrow">Solo para pruebas · academia de ejemplo</small><div class="own-actions"><button class="btn lime small" id="ts-seed" title="Carga jugadores, asistencia, notas y mensualidades de ejemplo">Cargar datos de ejemplo</button><button class="btn light small" id="ts-sheet" title="Crea los códigos para quienes van a probar">Hoja de códigos</button></div></section>`;
 }
 function bindTestSeed(){
   if(role!=='Coach')return;

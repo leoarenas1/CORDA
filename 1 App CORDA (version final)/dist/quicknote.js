@@ -89,9 +89,11 @@ function quickNote(memberId){
     setTimeout(()=>{if(next){quickNote(next.id)}else{m.close();render();toast('Falta registrada')}},820);
   }
   function finish(goNext,whatsapp){
+    const wasDone=typeof coachStreak==='function'&&coachStreak().doneToday;
     if(!save())return;
     if(whatsapp&&phone)window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(familyText()),'_blank','noopener,noreferrer');
     saveState();
+    if(typeof coachStreakWatch==='function')coachStreakWatch(wasDone);
     stage.innerHTML=`<div class="quick-done"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l8 8 15-17"/></svg><b>Nota guardada</b><small>${esc(first)}</small></div>`;
     dots.forEach(d=>d.className='is-done');
     setTimeout(()=>{

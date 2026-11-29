@@ -208,11 +208,11 @@ function wellStreak(id){
 }
 const FLAME_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c.6 3.2 4.5 5.1 4.5 9.6A4.5 4.5 0 0 1 12 16.2a4.5 4.5 0 0 1-4.5-4.6c0-1.6.7-2.8 1.6-3.8.2 1.2.8 2 1.6 2.3C10.2 7.6 10.6 4.6 12 2zM12 22a6 6 0 0 1-6-6c1.7 1.6 3.6 2.2 6 2.2s4.3-.6 6-2.2a6 6 0 0 1-6 6z"/></svg>';
 // Pantalla de celebración al terminar el chequeo: racha en grande, se quita sola a los 4 s o con un toque.
-function showStreakCelebration(id){
+function showStreakCelebration(id,opt={}){
   document.getElementById('streak-cele')?.remove();
-  const st=wellStreak(id),n=st.cur;if(!n)return;
+  const st=opt.st||wellStreak(id),n=st.cur;if(!n)return;
   const milestones={3:'¡Tres días seguidos!',7:'¡Una semana completa!',14:'¡Dos semanas sin fallar!',30:'¡Un mes entero!',60:'¡Dos meses de constancia!',100:'¡100 días! Leyenda.'};
-  const phrases=['¡Empezó tu racha! Mañana, otra vez.','Sigue así.','Constancia: así se construye un jugador.','Un día más. Tu coach lo nota.','Esto es hábito de campeón.'];
+  const phrases=opt.phrases||['¡Empezó tu racha! Mañana, otra vez.','Sigue así.','Constancia: así se construye un jugador.','Un día más. Tu coach lo nota.','Esto es hábito de campeón.'];
   const line=milestones[n]||(n===1?phrases[0]:phrases[1+(n%(phrases.length-1))]);
   const dots=Array.from({length:n in milestones?22:12},(_,i)=>{const a=Math.random()*360,d=90+Math.random()*130;return `<i style="--x:${Math.round(Math.cos(a*Math.PI/180)*d)}px;--y:${Math.round(Math.sin(a*Math.PI/180)*d)}px;--s:${(0.5+Math.random()*0.9).toFixed(2)};--t:${(Math.random()*0.25).toFixed(2)}s"></i>`}).join('');
   const el=document.createElement('div');el.id='streak-cele';el.setAttribute('role','status');el.setAttribute('aria-live','polite');

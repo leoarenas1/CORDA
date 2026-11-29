@@ -1771,3 +1771,26 @@ a.welcome-footer__item:hover,button.welcome-footer__item:hover{color:var(--ink);
 .gear-row small{display:block;margin-top:2px;color:var(--ink-muted)}
 .gear-actions{display:flex;align-items:center;gap:var(--space-3);flex:none}
 @media(max-width:680px){.pf-hero{min-height:140px}.gear-row{flex-direction:column;align-items:flex-start}}
+
+/* Racha de seguimiento del coach y anillo de jugadores al día */
+.card.coach-streak{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:var(--space-6);margin:var(--space-4) 0}
+.cs-ring .well-ring{width:120px;height:120px;flex-basis:120px}
+.cs-ring-text{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.cs-ring-text b{font:700 2rem/1 var(--font-display,inherit)}.cs-ring-text small{color:var(--ink-muted)}
+.cs-body h2{margin:var(--space-1) 0 var(--space-2);font-size:1.15rem}
+.cs-streak{display:flex;align-items:center;gap:var(--space-2)}
+.cs-streak b{font:700 1.6rem/1 var(--font-display,inherit)}
+.cs-flame svg{width:22px;height:22px;fill:var(--ink-muted);display:block}.cs-flame.is-lit svg{fill:#F2552C}
+.cs-week{display:flex;gap:var(--space-2);margin:var(--space-3) 0 var(--space-1)}
+.cs-day{display:grid;justify-items:center;gap:2px}.cs-day i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);background:transparent}
+.cs-day.is-ok i{background:var(--lima);border-color:var(--lima)}.cs-day.is-today i{box-shadow:0 0 0 3px rgba(30,107,79,.3)}
+.cs-day small{font-size:.65rem;color:var(--ink-muted)}
+.cs-cta{align-self:center;display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;white-space:nowrap}
+@media(max-width:680px){.card.coach-streak{grid-template-columns:auto 1fr}.cs-cta{grid-column:1/-1}.cs-ring .well-ring{width:96px;height:96px;flex-basis:96px}}
+.coach-streak .well-ring .ring-fg{stroke:var(--cs-ring,#5FA64A)}
+.coach-streak .well-ring.is-ok{--cs-ring:#5FA64A}.coach-streak .well-ring.is-mid{--cs-ring:#E2B24A}.coach-streak .well-ring.is-low{--cs-ring:#D9674F}
+
+.card.own-cta.test-bar{padding:var(--space-3) var(--space-4);gap:var(--space-3);margin-bottom:var(--space-3)}
+.test-bar .eyebrow{margin:0}
+.test-bar .own-actions{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.test-bar .btn{min-height:38px;padding:0 var(--space-4);font-size:.85rem}
