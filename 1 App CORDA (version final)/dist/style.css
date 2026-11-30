@@ -1816,3 +1816,20 @@ a.welcome-footer__item:hover,button.welcome-footer__item:hover{color:var(--ink);
 .attn-chip{padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap;background:var(--surface-deep)}
 .attn-chip.is-miss{background:#1E6B4F;color:#F7F4EC}.attn-chip.is-pay{background:#C8F03C;color:#0F3B2C}
 @media(max-width:680px){.attn-list{grid-template-columns:1fr}}
+
+/* Datos de mensualidad (coach) */
+.fee-amount{background:#0F3B2C;border-radius:18px;padding:18px 20px}
+.fee-amount>label{display:block;color:#F7F4EC;font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85;margin-bottom:10px}
+.fee-amt-box{display:flex;align-items:center;gap:10px;background:#1E6B4F;border-radius:14px;padding:6px 16px;border:2px solid transparent}
+.fee-amt-box:focus-within{border-color:#C8F03C}
+.fee-peso{font-size:2rem;font-weight:800;color:#C8F03C;line-height:1}
+.fee-amt-box input{flex:1 1 auto;min-width:0;background:transparent!important;border:0!important;box-shadow:none!important;outline:0;color:#F7F4EC;font-size:2.2rem;font-weight:800;padding:6px 0;font-family:inherit}
+.fee-amt-box input::placeholder{color:#F7F4EC;opacity:.4}
+.fee-mxn{font-weight:800;color:#C8F03C;font-size:.9rem;letter-spacing:.06em}
+.fee-amount>small{display:block;color:#F7F4EC;opacity:.8;margin-top:10px;font-size:.82rem}
+.fee-sec{background:#F4EFE3;border:1px solid rgba(30,107,79,.22);border-radius:16px;padding:14px 16px}
+.fee-sec>.eyebrow{display:block;color:#1E6B4F;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;padding-left:10px;border-left:4px solid #C8F03C}
+.fee-sec-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fee-sec-grid .full{grid-column:1/-1}
+.fee-hint{display:block;color:#1E6B4F;opacity:.85;margin-top:4px;font-size:.78rem}
+@media(max-width:560px){.fee-sec-grid{grid-template-columns:1fr}}

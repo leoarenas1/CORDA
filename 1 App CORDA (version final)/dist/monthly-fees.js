@@ -91,8 +91,14 @@ function bindFees(){
   };
   if($('#fee-config'))$('#fee-config').onclick=()=>{
     const bank=bankSettings(),group=groupData();
-    const inputs=[['Matrícula del jugador (7 caracteres)','code',ledger.code],['Importe de este mes (MXN)','amount',ledger.months[key]?.amount],['Banco','bank',bank.bank],['Beneficiario','holder',bank.holder],['Número de cuenta','account',bank.account],['CLABE (18 dígitos)','clabe',bank.clabe],['Link de pago en línea (opcional, https)','paylink',bank.payLink]];
-    modal('Datos de mensualidad',inputs.map(([label,name,v])=>field(label,name,v||'','text',false)).join(''),data=>{
+    const row=ledger.months[key]||{},monthName=dateLabel(key+'-01',{month:'long',year:'numeric'});
+    const sec=(title,inner)=>`<section class="full fee-sec"><small class="eyebrow">${title}</small><div class="fee-sec-grid">${inner}</div></section>`;
+    const f=(label,name,v,hint)=>`<label>${label}<input name="${name}" type="text" value="${esc(v||'')}" maxlength="180" autocomplete="off">${hint?`<small class="fee-hint">${hint}</small>`:''}</label>`;
+    const body=`<div class="full fee-amount"><label for="fee-amt">Importe de ${esc(monthName)}</label><div class="fee-amt-box"><span class="fee-peso" aria-hidden="true">$</span><input id="fee-amt" name="amount" inputmode="decimal" autocomplete="off" placeholder="0" value="${esc(row.amount||'')}" maxlength="9"><span class="fee-mxn">MXN</span></div><small>Es lo que verá el jugador y lo que se cobra al pagar con tarjeta.</small></div>`
+      +sec('Jugador',f('Matrícula (7 caracteres)','code',ledger.code,'Es el concepto que escribe al transferir.'))
+      +sec('Cuenta para transferencias',f('Banco','bank',bank.bank)+f('Beneficiario','holder',bank.holder)+f('Número de cuenta','account',bank.account)+f('CLABE (18 dígitos)','clabe',bank.clabe))
+      +sec('Pago en línea (opcional)',f('Link de pago de tu academia (https)','paylink',bank.payLink,'Si lo dejas vacío, solo se muestra el pago con tarjeta de CORDA.').replace('<label>','<label class="full">'));
+    modal('Datos de mensualidad',body,data=>{
       const code=data.code.trim(),amount=data.amount.trim(),clabe=data.clabe.trim();
       if(code&&!/^[a-z0-9]{7}$/i.test(code)){toast('La matrícula debe tener siete letras o números.');return false}
       if(amount&&(!/^\d+(\.\d{1,2})?$/.test(amount)||Number(amount)<=0)){toast('Revisa el importe en MXN.');return false}
