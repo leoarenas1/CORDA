@@ -42,12 +42,14 @@ function feePage(){
   return heading('Pagos a la academia','Consulta tu matrícula, adjunta el comprobante y revisa qué meses ya están pagados.')+
     `<section class="card"><div class="row"><h2>Mis pagos de ${year}</h2><div><button class="link" data-fee-year="${year-1}" aria-label="Año anterior">←</button><button class="link" data-fee-year="${year+1}" aria-label="Año siguiente">→</button></div></div><div class="fee-months">${months}</div></section>
     <div class="columns fee-detail"><section class="card"><small class="eyebrow">Mes seleccionado</small><h2>${dateLabel(feeMonth+'-01',{month:'long',year:'numeric'})}</h2><span class="badge">${status==='Pagado'?'✓ ':''}${status}</span><div class="metric">${row.amount?esc(Number(row.amount).toLocaleString('es-MX',{style:'currency',currency:'MXN'})):'Por definir'} <small>MXN</small></div>
+    ${row.paidOnline?'<p class="hint">Pagado en línea con tarjeta.</p>':''}
     ${row.receipt?`<p class="hint">Comprobante · ${esc(row.receipt.name)}</p>${row.receipt.path?`<button type="button" class="link" data-receipt="${esc(row.receipt.path)}">Ver comprobante ↗</button>`:`<a href="${esc(row.receipt.data)}" download="${esc(row.receipt.name)}">Descargar comprobante ↗</a>`}`:''}
     ${status!=='Pagado'?`<label class="fee-upload">Adjuntar comprobante a este mes<input type="file" id="fee-upload" accept="image/jpeg,image/png,application/pdf"><small>JPG, PNG o PDF · Hasta 1.5 MB</small></label>`:''}
     ${role==='Coach'&&row.receipt&&status==='En revisión'?'<button class="btn lime" id="fee-confirm">Confirmar pago recibido</button>':''}</section>
     <section class="card"><div class="row"><h2>Cómo pagar</h2>${role==='Coach'?'<button id="fee-config" class="link">Configurar</button>':''}</div>
     <ol class="fee-steps"><li>Selecciona el mes y revisa el importe indicado por tu academia.</li><li>Transfiere el importe en MXN a la cuenta indicada abajo. En el concepto o referencia escribe <strong>únicamente tu matrícula de 7 caracteres</strong>, incluidos los ceros iniciales. Un concepto distinto puede ocasionar el rechazo del pago.</li><li>Sube el comprobante al mes que pagaste. Cuando administración verifique el ingreso, verás una palomita verde junto a ese mes.</li></ol>
     <div class="fee-reference"><small>Tu matrícula personal</small><b>${esc(ledger.code||'Pendiente de asignar')}</b></div>
+    ${role!=='Coach'&&status!=='Pagado'&&row.amount&&typeof cloud!=='undefined'&&cloud?`<button type="button" class="btn lime pay-online" id="fee-card">Pagar con tarjeta · ${esc(Number(row.amount).toLocaleString('es-MX',{style:'currency',currency:'MXN'}))}</button><p class="hint">Pago seguro con Stripe. Al terminar, el mes se marca como pagado automáticamente.</p>`:''}
     ${safePayLink(bank.payLink)?`<a class="btn lime pay-online" href="${esc(safePayLink(bank.payLink))}" target="_blank" rel="noopener noreferrer">Pagar en línea ↗</a><p class="hint">Se abre la página de pago de tu academia. Después de pagar, sube aquí tu comprobante para que tu academia lo confirme.</p>`:''}
     <dl class="bank-info">${[['Banco',bank.bank],['Beneficiario',bank.holder],['Número de cuenta',bank.account],['CLABE',bank.clabe]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v||'Pendiente de configurar')}</dd>`).join('')}</dl>
     ${!ledger.code||!(bank.account||bank.clabe)?'<p class="hint">Solicita a administración los datos pendientes antes de transferir.</p>':''}</section></div>${playerPrivateCard()}`;
@@ -75,6 +77,15 @@ function bindFees(){
       if(updateFeeRow(ledger,key,{payment:'En revisión',receipt})){render();toast('Comprobante recibido para '+dateLabel(key+'-01',{month:'long',year:'numeric'}))}
     }catch{toast('No se pudo leer el comprobante.')}finally{upload.disabled=false}
   };
+  const card=$('#fee-card');
+  if(card)card.onclick=async()=>{
+    card.disabled=true;
+    try{
+      const {data,error}=await cloud.functions.invoke('crear-pago',{body:{member_id:state.profile.memberId,month:key}});
+      if(error||!data?.url){toast(data?.error||'No se pudo abrir el pago. Intenta de nuevo.');card.disabled=false;return}
+      location.href=data.url;
+    }catch{toast('No se pudo abrir el pago. Intenta de nuevo.');card.disabled=false}
+  };
   if($('#fee-confirm'))$('#fee-confirm').onclick=()=>{
     if(role==='Coach'&&ledger.months[key]?.receipt&&updateFeeRow(ledger,key,{payment:'Pagado'})){render();toast('Pago confirmado')}
   };
@@ -94,3 +105,16 @@ function bindFees(){
     });
   };
 }
+
+// Al volver de Stripe (?pago=ok) se avisa y se actualizan los datos: el mes se marca «Pagado» cuando Stripe confirma.
+(function(){
+  const result=new URLSearchParams(location.search).get('pago');
+  if(!result)return;
+  history.replaceState(null,'',location.pathname);
+  setTimeout(()=>{
+    if(result==='ok'){
+      toast('Pago recibido. En unos segundos verás el mes como pagado.');
+      [4000,10000].forEach(ms=>setTimeout(()=>{if(typeof pullItems==='function')pullItems().then(()=>render())},ms));
+    }else toast('El pago se canceló. No se hizo ningún cargo.');
+  },1800);
+})();
