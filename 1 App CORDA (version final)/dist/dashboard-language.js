@@ -706,6 +706,10 @@ Al terminar, el mes se marca como pagado automáticamente.|When you finish, the 
 ¿Pagas con tarjeta?|Paying by card?|Vous payez par carte ?
 No necesitas subir nada: al terminar el pago, el mes se marca como pagado automáticamente.|You don’t need to upload anything: when the payment is done, the month is marked as paid automatically.|Pas besoin de joindre quoi que ce soit : une fois le paiement effectué, le mois est marqué comme payé automatiquement.
 Pagado en línea con tarjeta.|Paid online by card.|Payé en ligne par carte.
+Pagar y subir comprobante|Pay and upload receipt|Payer et joindre le justificatif
+Cambiar comprobante|Change receipt|Changer le justificatif
+Tu comprobante está en revisión. Tu academia lo confirmará y el mes quedará pagado.|Your receipt is under review. Your academy will confirm it and the month will be marked as paid.|Votre justificatif est en cours de vérification. Votre académie le confirmera et le mois sera marqué comme payé.
+Haz tu transferencia con tu matrícula como concepto y sube aquí tu comprobante. Tu academia lo revisa y lo confirma.|Make your transfer with your enrollment code as the reference and upload your receipt here. Your academy reviews and confirms it.|Faites votre virement avec votre matricule comme motif et joignez ici votre justificatif. Votre académie le vérifie et le confirme.
 JPG, PNG o PDF|JPG, PNG or PDF|JPG, PNG ou PDF
 Hasta 1.5 MB|Up to 1.5 MB|Jusqu’à 1,5 Mo`.split('\n').map(row=>{const [es,en,fr]=row.split('|');return [es,[en,fr]]}));
 // Free text typed by members. Fields picked from fixed option lists are left out

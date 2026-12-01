@@ -1869,3 +1869,7 @@ a.welcome-footer__item:hover,button.welcome-footer__item:hover{color:var(--ink);
 @keyframes payDraw{to{stroke-dashoffset:0}}
 @keyframes payRing{from{transform:scale(1);opacity:.9}to{transform:scale(2.2);opacity:0}}
 @keyframes payHop{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(-6deg)}100%{transform:scale(1)}}
+
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.pay-card label.btn{cursor:pointer;width:auto;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
+.pay-card:focus-within label.btn{outline:3px solid #1E6B4F;outline-offset:3px}
