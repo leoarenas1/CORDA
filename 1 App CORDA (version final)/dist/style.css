@@ -1856,3 +1856,16 @@ a.welcome-footer__item:hover,button.welcome-footer__item:hover{color:var(--ink);
 @keyframes payPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes paySpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.pay-confetti{display:none}.pay-thanks-card,.pay-check{animation:none}}
+
+.pay-check-btn{display:block;margin:0 auto;padding:0;width:92px;height:92px;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pay-check-btn.hop{animation:payHop .5s cubic-bezier(.2,1.6,.4,1)}
+.pay-check-svg{width:100%;height:100%;overflow:visible}
+.pay-check-svg .pc-ring{fill:#C8F03C;transform-origin:center;animation:payPop .55s cubic-bezier(.2,1.5,.4,1) both}
+.pay-check-svg .pc-tick{fill:none;stroke:#0F3B2C;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:payDraw .5s .3s ease-out forwards}
+.pay-check-btn::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #C8F03C;animation:payRing 1.1s .35s ease-out both;pointer-events:none}
+.pay-thanks-card .pay-check-btn{position:relative}
+.pay-tap{display:block;margin:-6px 0 16px;font-size:.78rem;opacity:.6}
+.pay-confetti i{position:fixed;top:0;left:0;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:none!important}
+@keyframes payDraw{to{stroke-dashoffset:0}}
+@keyframes payRing{from{transform:scale(1);opacity:.9}to{transform:scale(2.2);opacity:0}}
+@keyframes payHop{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(-6deg)}100%{transform:scale(1)}}

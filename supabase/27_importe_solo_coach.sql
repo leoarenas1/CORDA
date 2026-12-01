@@ -16,9 +16,10 @@ returns trigger language plpgsql as $$
 declare d jsonb := coalesce(new.data, '{}'::jsonb);
 begin
   -- Solo se protege lo que escribe una persona que NO es staff. El servidor y el SQL Editor no tienen sesión (auth.uid() es nulo).
-  if new.kind <> 'fee_month' or auth.uid() is null or public.is_staff() then
-    return new;
-  end if;
+  -- Son tres «if» separados a propósito: así is_staff() nunca se consulta sin sesión (el rol del servidor no puede ejecutarla).
+  if new.kind <> 'fee_month' then return new; end if;
+  if auth.uid() is null then return new; end if;
+  if public.is_staff() then return new; end if;
 
   if tg_op = 'INSERT' then
     d := d - 'amount' - 'paidOnline';

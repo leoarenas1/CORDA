@@ -122,8 +122,21 @@ function payThanks(key,paid){
     box.innerHTML=`<div class="pay-thanks-card"><span class="pay-spin" aria-hidden="true"></span><h2>${coverText('Confirmando tu pago…','Confirming your payment…','Confirmation de votre paiement…')}</h2><p>${coverText('Un momento, estamos registrando tu mensualidad de '+esc(mes)+'.','One moment, we are recording your '+esc(mes)+' fee.','Un instant, nous enregistrons votre mensualité de '+esc(mes)+'.')}</p></div>`;
     return;
   }
-  const bits=Array.from({length:36},(_,n)=>`<i style="--x:${Math.round(Math.random()*100)}%;--d:${(Math.random()*0.6).toFixed(2)}s;--t:${(1.8+Math.random()*1.4).toFixed(2)}s;--c:${['#C8F03C','#1E6B4F','#F7F4EC'][n%3]};--r:${Math.round(Math.random()*360)}deg"></i>`).join('');
-  box.innerHTML=`<div class="pay-confetti" aria-hidden="true">${bits}</div><div class="pay-thanks-card done"><span class="pay-check" aria-hidden="true">✓</span><h2>${coverText('¡Gracias por pagar este mes!','Thank you for paying this month!','Merci d’avoir payé ce mois-ci !')}</h2><p>${coverText('Tu mensualidad de '+esc(mes)+' quedó <b>pagada</b>. Nos vemos en la cancha.','Your '+esc(mes)+' fee is now <b>paid</b>. See you on the court.','Votre mensualité de '+esc(mes)+' est <b>payée</b>. À bientôt sur le court.')}</p><button type="button" class="btn lime" id="pay-thanks-ok">${coverText('Listo','Done','Terminé')}</button></div>`;
+  box.innerHTML=`<div class="pay-confetti" aria-hidden="true"></div><div class="pay-thanks-card done"><button type="button" class="pay-check-btn" id="pay-check" aria-label="${coverText('Lanzar más confeti','Throw more confetti','Lancer plus de confettis')}"><svg class="pay-check-svg" viewBox="0 0 52 52" aria-hidden="true"><circle class="pc-ring" cx="26" cy="26" r="24"/><path class="pc-tick" d="M14 27l8 8 16-17" pathLength="1"/></svg></button><h2>${coverText('¡Gracias por pagar este mes!','Thank you for paying this month!','Merci d’avoir payé ce mois-ci !')}</h2><p>${coverText('Tu mensualidad de '+esc(mes)+' quedó <b>pagada</b>. Nos vemos en la cancha.','Your '+esc(mes)+' fee is now <b>paid</b>. See you on the court.','Votre mensualité de '+esc(mes)+' est <b>payée</b>. À bientôt sur le court.')}</p><small class="pay-tap">${coverText('Toca el check para más confeti','Tap the check for more confetti','Touchez la coche pour plus de confettis')}</small><button type="button" class="btn lime" id="pay-thanks-ok">${coverText('Listo','Done','Terminé')}</button></div>`;
+  const burst=(x,y,n)=>{
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const layer=box.querySelector('.pay-confetti');if(!layer)return;
+    for(let k=0;k<n;k++){
+      const p=document.createElement('i'),a=Math.random()*Math.PI*2,power=140+Math.random()*320,rot=Math.round(Math.random()*720-360);
+      p.style.cssText=`left:${x}px;top:${y}px;background:${['#C8F03C','#1E6B4F','#F7F4EC'][k%3]};${k%4===0?'border-radius:50%;width:10px;height:10px':''}`;
+      layer.appendChild(p);
+      const dx=Math.cos(a)*power,dy=Math.sin(a)*power-120;
+      p.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${dx*.7}px,${dy*.7}px) rotate(${rot/2}deg)`,opacity:1,offset:.45},{transform:`translate(${dx}px,${dy+420}px) rotate(${rot}deg)`,opacity:0}],{duration:1400+Math.random()*900,easing:'cubic-bezier(.2,.7,.4,1)',fill:'forwards'}).onfinish=()=>p.remove();
+    }
+  };
+  const centre=()=>{const r=box.querySelector('#pay-check').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
+  setTimeout(()=>{const [x,y]=centre();burst(x,y,70)},450);
+  box.querySelector('#pay-check').onclick=()=>{const [x,y]=centre();burst(x,y,45);const b=box.querySelector('#pay-check');b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')};
   $('#pay-thanks-ok').onclick=()=>box.remove();
 }
 (function(){
