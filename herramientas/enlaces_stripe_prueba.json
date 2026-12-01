@@ -1,0 +1,18 @@
+{
+  "conecta_entrenador_mensual": "https://buy.stripe.com/test_9B6fZa9Or17ffAHbBV18c00",
+  "conecta_entrenador_anual": "https://buy.stripe.com/test_bJecMY9Or2bjbkrdK318c01",
+  "progreso_entrenador_mensual": "https://buy.stripe.com/test_eVq5kwf8L8zH3RZfSb18c02",
+  "progreso_entrenador_anual": "https://buy.stripe.com/test_28E9AMf8LbLT0FNeO718c03",
+  "conecta_inicial_mensual": "https://buy.stripe.com/test_28E4gsgcPdU11JRbBV18c04",
+  "conecta_inicial_anual": "https://buy.stripe.com/test_dRm4gsf8L3fn1JR6hB18c05",
+  "progreso_inicial_mensual": "https://buy.stripe.com/test_eVq8wI6Cf4jrbkrbBV18c06",
+  "progreso_inicial_anual": "https://buy.stripe.com/test_eVqfZa6Cf4jr9cj7lF18c07",
+  "conecta_academia_mensual": "https://buy.stripe.com/test_dRmcMY7Gj5nv4W37lF18c08",
+  "conecta_academia_anual": "https://buy.stripe.com/test_dRm28kaSvcPX2NV49t18c09",
+  "progreso_academia_mensual": "https://buy.stripe.com/test_8x200c8Kng294W3fSb18c0a",
+  "progreso_academia_anual": "https://buy.stripe.com/test_8x29AMaSvg29fAH7lF18c0b",
+  "conecta_alto_mensual": "https://buy.stripe.com/test_bJedR29OrcPX2NV9tN18c0c",
+  "conecta_alto_anual": "https://buy.stripe.com/test_14A00ce4HbLT0FN9tN18c0d",
+  "progreso_alto_mensual": "https://buy.stripe.com/test_28E28k7Gj5nv6075dx18c0e",
+  "progreso_alto_anual": "https://buy.stripe.com/test_cNi3coe4H4jr0FN35p18c0f"
+}
