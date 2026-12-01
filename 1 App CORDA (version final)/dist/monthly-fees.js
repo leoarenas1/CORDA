@@ -119,11 +119,11 @@ function payThanks(key,paid){
   if(!box){box=document.createElement('div');box.id='pay-thanks';box.className='pay-thanks';box.setAttribute('role','dialog');box.setAttribute('aria-live','polite');document.body.appendChild(box)}
   const mes=dateLabel(key+'-01',{month:'long',year:'numeric'});
   if(!paid){
-    box.innerHTML=`<div class="pay-thanks-card"><span class="pay-spin" aria-hidden="true"></span><h2>Confirmando tu pago…</h2><p>Un momento, estamos registrando tu mensualidad de ${esc(mes)}.</p></div>`;
+    box.innerHTML=`<div class="pay-thanks-card"><span class="pay-spin" aria-hidden="true"></span><h2>${coverText('Confirmando tu pago…','Confirming your payment…','Confirmation de votre paiement…')}</h2><p>${coverText('Un momento, estamos registrando tu mensualidad de '+esc(mes)+'.','One moment, we are recording your '+esc(mes)+' fee.','Un instant, nous enregistrons votre mensualité de '+esc(mes)+'.')}</p></div>`;
     return;
   }
   const bits=Array.from({length:36},(_,n)=>`<i style="--x:${Math.round(Math.random()*100)}%;--d:${(Math.random()*0.6).toFixed(2)}s;--t:${(1.8+Math.random()*1.4).toFixed(2)}s;--c:${['#C8F03C','#1E6B4F','#F7F4EC'][n%3]};--r:${Math.round(Math.random()*360)}deg"></i>`).join('');
-  box.innerHTML=`<div class="pay-confetti" aria-hidden="true">${bits}</div><div class="pay-thanks-card done"><span class="pay-check" aria-hidden="true">✓</span><h2>¡Gracias por pagar este mes!</h2><p>Tu mensualidad de ${esc(mes)} quedó <b>pagada</b>. Nos vemos en la cancha.</p><button type="button" class="btn lime" id="pay-thanks-ok">Listo</button></div>`;
+  box.innerHTML=`<div class="pay-confetti" aria-hidden="true">${bits}</div><div class="pay-thanks-card done"><span class="pay-check" aria-hidden="true">✓</span><h2>${coverText('¡Gracias por pagar este mes!','Thank you for paying this month!','Merci d’avoir payé ce mois-ci !')}</h2><p>${coverText('Tu mensualidad de '+esc(mes)+' quedó <b>pagada</b>. Nos vemos en la cancha.','Your '+esc(mes)+' fee is now <b>paid</b>. See you on the court.','Votre mensualité de '+esc(mes)+' est <b>payée</b>. À bientôt sur le court.')}</p><button type="button" class="btn lime" id="pay-thanks-ok">${coverText('Listo','Done','Terminé')}</button></div>`;
   $('#pay-thanks-ok').onclick=()=>box.remove();
 }
 (function(){
@@ -132,7 +132,7 @@ function payThanks(key,paid){
   history.replaceState(null,'',location.pathname);
   let key='';try{key=sessionStorage.getItem('corda-pay-month')||''}catch{}
   if(!/^\d{4}-\d{2}$/.test(key))key=localDay().slice(0,7);
-  if(result!=='ok'){setTimeout(()=>toast('El pago se canceló. No se hizo ningún cargo.'),1800);return}
+  if(result!=='ok'){setTimeout(()=>toast(coverText('El pago se canceló. No se hizo ningún cargo.','The payment was cancelled. You were not charged.','Le paiement a été annulé. Aucun débit n’a été effectué.')),1800);return}
   const isPaid=()=>{try{return readFeeLedger(state.profile.memberId)?.months?.[key]?.payment==='Pagado'}catch{return false}};
   setTimeout(()=>{
     payThanks(key,false);
@@ -146,7 +146,7 @@ function payThanks(key,paid){
       }else if(tries>=20){
         clearInterval(timer);
         const box=document.getElementById('pay-thanks');
-        if(box){box.innerHTML='<div class="pay-thanks-card"><h2>Pago recibido</h2><p>Stripe aún está confirmando. En unos minutos verás el mes como pagado.</p><button type="button" class="btn lime" id="pay-thanks-ok">Entendido</button></div>';$('#pay-thanks-ok').onclick=()=>box.remove()}
+        if(box){box.innerHTML=`<div class="pay-thanks-card"><h2>${coverText('Pago recibido','Payment received','Paiement reçu')}</h2><p>${coverText('Stripe aún está confirmando. En unos minutos verás el mes como pagado.','Stripe is still confirming. In a few minutes you will see the month as paid.','Stripe confirme encore. Dans quelques minutes, le mois apparaîtra comme payé.')}</p><button type="button" class="btn lime" id="pay-thanks-ok">${coverText('Entendido','Got it','Compris')}</button></div>`;$('#pay-thanks-ok').onclick=()=>box.remove()}
       }
     },2500);
   },1500);

@@ -698,7 +698,16 @@ Sin subtema|No subtopic|Sans sous-thème
 Subtema|Subtopic|Sous-thème
 Temas|Topics|Thèmes
 Aún no hay videos en este tema. Agrégalos con «+ Agregar video» y elige el tema y el subtema.|There are no videos on this topic yet. Add them with “+ Add video” and choose the topic and subtopic.|Il n’y a pas encore de vidéos sur ce thème. Ajoutez-en avec « + Ajouter une vidéo » et choisissez le thème et le sous-thème.
-Aún no hay videos en este tema. Tu coach los irá agregando.|There are no videos on this topic yet. Your coach will add them.|Il n’y a pas encore de vidéos sur ce thème. Votre coach en ajoutera.`.split('\n').map(row=>{const [es,en,fr]=row.split('|');return [es,[en,fr]]}));
+Aún no hay videos en este tema. Tu coach los irá agregando.|There are no videos on this topic yet. Your coach will add them.|Il n’y a pas encore de vidéos sur ce thème. Votre coach en ajoutera.
+¿Pagaste por transferencia? Adjunta tu comprobante|Paid by bank transfer? Attach your receipt|Vous avez payé par virement ? Joignez votre justificatif
+Pagar con tarjeta|Pay by card|Payer par carte
+Pago seguro con|Secure payment with|Paiement sécurisé avec
+Al terminar, el mes se marca como pagado automáticamente.|When you finish, the month is marked as paid automatically.|Une fois terminé, le mois est marqué comme payé automatiquement.
+¿Pagas con tarjeta?|Paying by card?|Vous payez par carte ?
+No necesitas subir nada: al terminar el pago, el mes se marca como pagado automáticamente.|You don’t need to upload anything: when the payment is done, the month is marked as paid automatically.|Pas besoin de joindre quoi que ce soit : une fois le paiement effectué, le mois est marqué comme payé automatiquement.
+Pagado en línea con tarjeta.|Paid online by card.|Payé en ligne par carte.
+JPG, PNG o PDF|JPG, PNG or PDF|JPG, PNG ou PDF
+Hasta 1.5 MB|Up to 1.5 MB|Jusqu’à 1,5 Mo`.split('\n').map(row=>{const [es,en,fr]=row.split('|');return [es,[en,fr]]}));
 // Free text typed by members. Fields picked from fixed option lists are left out
 // on purpose: those values are interface copy and should still be translated.
 function memberTexts(){
