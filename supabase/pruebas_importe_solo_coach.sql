@@ -18,48 +18,48 @@ begin
   -- El coach fija el importe de diciembre.
   reset role; perform set_config('request.jwt.claims', json_build_object('sub',id_c,'email','zz-fc@prueba.invalid','role','authenticated')::text, true); set local role authenticated;
   insert into public.items (academy_id, member_id, kind, key, data) values (aid,'tfp','fee_month','2026-12','{"amount":"200"}');
-  got := (select data->>'amount' from public.items where key='2026-12');
+  got := (select data->>'amount' from public.items where academy_id=aid and key='2026-12');
   res := res || jsonb_build_array(jsonb_build_array('Coach SÍ fija el importe', '200', got));
 
   -- El jugador intenta bajarse el importe y marcarse pagado.
   reset role; perform set_config('request.jwt.claims', json_build_object('sub',id_p,'email','zz-fp@prueba.invalid','role','authenticated')::text, true); set local role authenticated;
-  update public.items set data = '{"amount":"1","payment":"Pagado"}' where key='2026-12';
-  got := (select data->>'amount' from public.items where key='2026-12');
+  update public.items set data = '{"amount":"1","payment":"Pagado"}' where academy_id=aid and key='2026-12';
+  got := (select data->>'amount' from public.items where academy_id=aid and key='2026-12');
   res := res || jsonb_build_array(jsonb_build_array('Jugador NO puede cambiar el importe', '200', got));
-  got := coalesce((select data->>'payment' from public.items where key='2026-12'), 'sin estado');
+  got := coalesce((select data->>'payment' from public.items where academy_id=aid and key='2026-12'), 'sin estado');
   res := res || jsonb_build_array(jsonb_build_array('Jugador NO puede marcarse «Pagado»', 'sin estado', got));
 
-  update public.items set data = '{"amount":"200","payment":"En revisión","receipt":{"name":"c.jpg"}}' where key='2026-12';
-  got := (select data->>'payment' from public.items where key='2026-12');
+  update public.items set data = '{"amount":"200","payment":"En revisión","receipt":{"name":"c.jpg"}}' where academy_id=aid and key='2026-12';
+  got := (select data->>'payment' from public.items where academy_id=aid and key='2026-12');
   res := res || jsonb_build_array(jsonb_build_array('Jugador SÍ puede subir su comprobante («En revisión»)', 'En revisión', got));
 
   -- Mes nuevo creado por el jugador: no puede poner importe ni «Pagado».
   insert into public.items (academy_id, member_id, kind, key, data) values (aid,'tfp','fee_month','2027-01','{"amount":"1","payment":"Pagado","paidOnline":{"session":"x"}}');
-  got := coalesce((select data->>'amount' from public.items where key='2027-01'), 'sin importe');
+  got := coalesce((select data->>'amount' from public.items where academy_id=aid and key='2027-01'), 'sin importe');
   res := res || jsonb_build_array(jsonb_build_array('Jugador NO puede crear un mes con importe', 'sin importe', got));
-  got := coalesce((select data->>'payment' from public.items where key='2027-01'), 'sin estado');
+  got := coalesce((select data->>'payment' from public.items where academy_id=aid and key='2027-01'), 'sin estado');
   res := res || jsonb_build_array(jsonb_build_array('Jugador NO puede crear un mes ya «Pagado»', 'sin estado', got));
-  got := coalesce((select (data ? 'paidOnline')::text from public.items where key='2027-01'), 'x');
+  got := coalesce((select (data ? 'paidOnline')::text from public.items where academy_id=aid and key='2027-01'), 'x');
   res := res || jsonb_build_array(jsonb_build_array('Jugador NO puede inventar un pago en línea', 'false', got));
 
   -- El servidor (webhook de Stripe) sí marca el pago.
   reset role; perform set_config('request.jwt.claims', '', true);
-  update public.items set data = data || '{"payment":"Pagado","paidOnline":{"session":"cs_test_1"}}' where key='2026-12';
-  got := (select data->>'payment' from public.items where key='2026-12');
+  update public.items set data = data || '{"payment":"Pagado","paidOnline":{"session":"cs_test_1"}}' where academy_id=aid and key='2026-12';
+  got := (select data->>'payment' from public.items where academy_id=aid and key='2026-12');
   res := res || jsonb_build_array(jsonb_build_array('El servidor SÍ marca «Pagado»', 'Pagado', got));
 
   -- El jugador no puede revertirlo ni borrar el dato del pago.
   reset role; perform set_config('request.jwt.claims', json_build_object('sub',id_p,'email','zz-fp@prueba.invalid','role','authenticated')::text, true); set local role authenticated;
-  update public.items set data = '{"amount":"200","payment":"Pendiente"}' where key='2026-12';
-  got := (select data->>'payment' from public.items where key='2026-12');
+  update public.items set data = '{"amount":"200","payment":"Pendiente"}' where academy_id=aid and key='2026-12';
+  got := (select data->>'payment' from public.items where academy_id=aid and key='2026-12');
   res := res || jsonb_build_array(jsonb_build_array('Jugador NO puede revertir un «Pagado»', 'Pagado', got));
-  got := (select data->'paidOnline'->>'session' from public.items where key='2026-12');
+  got := (select data->'paidOnline'->>'session' from public.items where academy_id=aid and key='2026-12');
   res := res || jsonb_build_array(jsonb_build_array('Jugador NO puede borrar el dato del pago en línea', 'cs_test_1', got));
 
   -- El coach sí puede cambiar el importe.
   reset role; perform set_config('request.jwt.claims', json_build_object('sub',id_c,'email','zz-fc@prueba.invalid','role','authenticated')::text, true); set local role authenticated;
-  update public.items set data = data || '{"amount":"300"}' where key='2026-12';
-  got := (select data->>'amount' from public.items where key='2026-12');
+  update public.items set data = data || '{"amount":"300"}' where academy_id=aid and key='2026-12';
+  got := (select data->>'amount' from public.items where academy_id=aid and key='2026-12');
   res := res || jsonb_build_array(jsonb_build_array('Coach SÍ puede cambiar el importe', '300', got));
 
   reset role; perform set_config('request.jwt.claims', '', true);

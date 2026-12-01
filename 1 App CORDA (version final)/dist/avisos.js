@@ -56,6 +56,14 @@
           add(`fee:${f.id}:${k}`, 'info', 'coin', `Comprobante por confirmar${m ? ' · ' + first(m.name) : ''}`, dateLabel(k + '-01', { month: 'long', year: 'numeric' }), { page: 'private-payments' });
         }
       })));
+      // Pago en línea recibido (Stripe): aparece en cuanto el mes queda «Pagado» (últimos 7 días).
+      safe(() => (groupData().feePlayers || []).forEach(f => Object.entries(f.months || {}).forEach(([k, v]) => {
+        const po = v && v.paidOnline;
+        if (!po || v.payment !== 'Pagado' || !po.at || now - Date.parse(po.at) > 7 * 864e5) return;
+        const m = (state.directory || []).find(x => x.id === f.id) || members.find(x => x.id === f.id);
+        const amt = Number(po.amount || v.amount) ? ' · ' + Number(po.amount || v.amount).toLocaleString('es-MX', { style: 'currency', currency: 'MXN' }) : '';
+        add(`paid:${f.id}:${k}:${po.session || ''}`, 'ok', 'coin', `${m ? first(m.name) : 'Un jugador'} pagó su mensualidad`, dateLabel(k + '-01', { month: 'long', year: 'numeric' }) + amt + ' · con tarjeta', { page: 'private-payments' });
+      })));
       const n = upcoming(today).length;
       if (n) add('hoy:' + today, 'info', 'cal', `Hoy tienes ${n} ${n === 1 ? 'sesión' : 'sesiones'}`, upcoming(today).map(s => s.time).join(' · '), { page: 'home' });
     } else if (role === 'Tutor') {

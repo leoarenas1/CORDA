@@ -23,6 +23,8 @@ const readiness = w => {
   return parts.length === 5 ? Math.round(parts.reduce((a, b) => a + b, 0) / 5 * 100) : null;
 };
 const first = n => String(n || '').trim().split(/\s+/)[0] || 'tu jugador';
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const mesNombre = k => (MESES[Number(String(k).slice(5, 7)) - 1] || '') + ' de ' + String(k).slice(0, 4);
 const dayWord = (d, L) => d === L.day ? 'hoy' : d === addDays(L.day, 1) ? 'mañana' : d;
 
 // c = { L, users, profiles, sessions, wellness, posts, reviews, fees, coachPlayers }
@@ -84,6 +86,13 @@ export function buildNotifications(c) {
         if (high((well.get(id) || {})[L.day])) add(u, `att:${L.day}:${id}`, 'Un jugador necesita atención', 'Revisa tu lista de jugadores en CORDA.', 'jugadores');
       }
       for (const f of c.fees || []) if (f.academy_id === u.academy_id && f.data && f.data.payment === 'En revisión') add(u, `fee:${f.member_id}:${f.key}`, 'Comprobante por confirmar', 'Un jugador subió su comprobante de pago.', 'pagos');
+      // Pago en línea recibido (Stripe): llega en cuanto el mes queda «Pagado». Solo pagos de las últimas 3 horas, para no avisar de los viejos.
+      for (const f of c.fees || []) {
+        const po = f.data && f.data.paidOnline;
+        if (f.academy_id !== u.academy_id || !f.data || f.data.payment !== 'Pagado' || !po || !po.at || Date.now() - Date.parse(po.at) > 3 * 3600e3) continue;
+        const pl = (c.profiles || []).find(x => memberOf(x) === f.member_id);
+        add(u, `paid:${f.member_id}:${f.key}:${po.session || ''}`, 'Pago recibido', `${first(pl && pl.name)} pagó su mensualidad de ${mesNombre(f.key)}.`, 'pagos');
+      }
     }
 
     for (const p of c.posts || []) {

@@ -18,6 +18,15 @@ async function validSignature(body, header, secret) {
   return String(header).split(',').filter((p) => p.startsWith('v1=')).some((p) => same(p.slice(3), expected));
 }
 
+// Despierta a «enviar-avisos» para que el coach reciba al instante «Pago recibido» (no pasa nada si falla: el aviso llega en la siguiente vuelta, cada 5 minutos).
+const avisarAlCoach = async () => {
+  try {
+    const secret = Deno.env.get('CORDA_PUSH_SECRET');
+    if (!secret) return;
+    await fetch(`${Deno.env.get('SUPABASE_URL')}/functions/v1/enviar-avisos`, { method: 'POST', headers: { 'x-corda-secret': secret }, signal: AbortSignal.timeout(8000) });
+  } catch (_e) { /* el aviso llegará en la siguiente vuelta */ }
+};
+
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return new Response('Método no permitido', { status: 405 });
   const secret = Deno.env.get('STRIPE_WEBHOOK_SECRET');
@@ -37,7 +46,7 @@ Deno.serve(async (req) => {
   const db = createClient(Deno.env.get('SUPABASE_URL'), Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'));
   const { data: row } = await db.from('items').select('data')
     .eq('academy_id', academy_id).eq('member_id', member_id).eq('kind', 'fee_month').eq('key', month).maybeSingle();
-  if (row?.data?.paidOnline?.session === s.id) return new Response('ok');   // ya registrado (Stripe puede repetir el aviso)
+  if (row?.data?.paidOnline?.session === s.id) { await avisarAlCoach(); return new Response('ok'); }   // ya registrado (Stripe puede repetir el aviso, o lo registró crear-pago)
 
   const data = {
     ...(row?.data || {}),
@@ -49,5 +58,6 @@ Deno.serve(async (req) => {
     { onConflict: 'academy_id,member_id,kind,key' },
   );
   if (error) { console.error('Error al guardar el pago:', JSON.stringify(error)); return new Response('Error al guardar', { status: 500 }); }   // Stripe reintentará
+  await avisarAlCoach();
   return new Response('ok');
 });
