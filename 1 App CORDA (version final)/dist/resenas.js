@@ -26,6 +26,7 @@ function reviewCard(review,hidden){
   return `<figure class="review-card"${hidden?' aria-hidden="true"':''}>${reviewStars(review.estrellas)}<blockquote>${esc(review.texto)}</blockquote><figcaption>${photo}<span><b>${esc(review.nombre)}</b><small>${esc(review.rol)}</small></span></figcaption></figure>`;
 }
 function reviewsSection(){
+  if(EXAMPLE_REVIEWS)return ''; // reseñas de ejemplo: ocultas hasta tener opiniones reales (ver arriba)
   const t=coverText;
   const cards=REVIEWS.map(r=>reviewCard(r,false)).join('');
   // La fila se repite una vez (oculta a lectores de pantalla) para que el movimiento sea continuo.
