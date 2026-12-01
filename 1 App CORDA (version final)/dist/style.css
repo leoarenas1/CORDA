@@ -1833,3 +1833,13 @@ a.welcome-footer__item:hover,button.welcome-footer__item:hover{color:var(--ink);
 .fee-sec-grid .full{grid-column:1/-1}
 .fee-hint{display:block;color:#1E6B4F;opacity:.85;margin-top:4px;font-size:.78rem}
 @media(max-width:560px){.fee-sec-grid{grid-template-columns:1fr}}
+
+.pay-card{display:flex;align-items:center;gap:var(--space-4,16px);flex-wrap:wrap;margin:var(--space-4,16px) 0 var(--space-2,8px)}
+.pay-card .btn{margin:0;width:auto;flex:0 0 auto}
+.pay-stripe{display:inline-flex;align-items:center;gap:6px;color:inherit;opacity:.85;font-size:.85rem}
+.pay-stripe b{font-size:1.1rem;letter-spacing:-.02em;color:inherit}
+.pay-stripe svg{color:#1E6B4F}
+.pay-pulse{animation:payPulse 1.8s ease-in-out infinite}
+@keyframes payPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(200,240,60,.65)}50%{transform:scale(1.04);box-shadow:0 0 0 12px rgba(200,240,60,0)}}
+.pay-pulse:hover,.pay-pulse:focus-visible{animation:none}
+@media (prefers-reduced-motion:reduce){.pay-pulse{animation:none}}
