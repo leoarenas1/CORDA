@@ -25,11 +25,36 @@ Deno.serve(async (req) => {
     const { data: { user } } = await sb.auth.getUser();
     if (!user) return json({ error: 'Inicia sesión para pagar.' }, 401);
 
-    const { member_id, month } = await req.json().catch(() => ({}));
-    if (typeof member_id !== 'string' || !member_id || !/^\d{4}-(0[1-9]|1[0-2])$/.test(String(month))) return json({ error: 'Datos de pago no válidos.' }, 400);
-
+    const body = await req.json().catch(() => ({}));
     const { data: me } = await sb.from('profiles').select('academy_id, approved, academies(name)').eq('id', user.id).maybeSingle();
     if (!me || !me.approved || !me.academy_id) return json({ error: 'Tu cuenta aún no está aprobada.' }, 403);
+
+    // Confirmación al volver de Stripe: se le pregunta a Stripe (con la clave secreta) si la sesión está pagada.
+    // No depende del navegador ni del webhook; el webhook queda como respaldo.
+    if (body.session_id !== undefined) {
+      const sid = String(body.session_id);
+      if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)) return json({ error: 'Sesión de pago no válida.' }, 400);
+      const r = await fetch(`https://api.stripe.com/v1/checkout/sessions/${sid}`, { headers: { Authorization: `Bearer ${stripeKey}` } });
+      const st = await r.json();
+      if (!r.ok) return json({ error: 'No se pudo consultar el pago.' }, 502);
+      if (st.payment_status !== 'paid') return json({ paid: false });
+      const m = st.metadata || {};
+      if (m.academy_id !== me.academy_id || !m.member_id || !/^\d{4}-\d{2}$/.test(String(m.month))) return json({ error: 'Este pago no corresponde a tu academia.' }, 403);
+      // El usuario debe poder ver esa mensualidad (él mismo, su tutor o el staff).
+      const { data: seen } = await sb.from('items').select('key').eq('academy_id', me.academy_id).eq('member_id', m.member_id).eq('kind', 'fee_month').eq('key', m.month).maybeSingle();
+      if (!seen) return json({ error: 'No tienes acceso a esa mensualidad.' }, 403);
+      const db = createClient(Deno.env.get('SUPABASE_URL'), Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'));
+      const { data: cur } = await db.from('items').select('data').eq('academy_id', me.academy_id).eq('member_id', m.member_id).eq('kind', 'fee_month').eq('key', m.month).maybeSingle();
+      if (cur?.data?.paidOnline?.session !== st.id) {
+        const data = { ...(cur?.data || {}), payment: 'Pagado', paidOnline: { session: st.id, amount: (st.amount_total || 0) / 100, at: new Date().toISOString(), method: 'card' } };
+        const { error } = await db.from('items').upsert({ academy_id: me.academy_id, member_id: m.member_id, kind: 'fee_month', key: m.month, data }, { onConflict: 'academy_id,member_id,kind,key' });
+        if (error) { console.error('Error al registrar el pago:', JSON.stringify(error)); return json({ error: 'No se pudo registrar el pago.', detalle: error.message }, 500); }
+      }
+      return json({ paid: true, month: m.month });
+    }
+
+    const { member_id, month } = body;
+    if (typeof member_id !== 'string' || !member_id || !/^\d{4}-(0[1-9]|1[0-2])$/.test(String(month))) return json({ error: 'Datos de pago no válidos.' }, 400);
 
     // RLS: solo devuelve la fila si este usuario puede verla (el propio jugador, su tutor o el staff).
     const { data: row } = await sb.from('items').select('data')
@@ -42,7 +67,7 @@ Deno.serve(async (req) => {
     const academy = me.academies?.name || 'CORDA';
     const form = new URLSearchParams({
       mode: 'payment',
-      success_url: `${APP}/?pago=ok`,
+      success_url: `${APP}/?pago=ok&sid={CHECKOUT_SESSION_ID}`,
       cancel_url: `${APP}/?pago=cancelado`,
       'line_items[0][quantity]': '1',
       'line_items[0][price_data][currency]': 'mxn',

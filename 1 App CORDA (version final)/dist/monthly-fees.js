@@ -129,25 +129,32 @@ function payThanks(key,paid){
 (function(){
   const result=new URLSearchParams(location.search).get('pago');
   if(!result)return;
+  const paySid=new URLSearchParams(location.search).get('sid')||'';
   history.replaceState(null,'',location.pathname);
   let key='';try{key=sessionStorage.getItem('corda-pay-month')||''}catch{}
   if(!/^\d{4}-\d{2}$/.test(key))key=localDay().slice(0,7);
   if(result!=='ok'){setTimeout(()=>toast(coverText('El pago se canceló. No se hizo ningún cargo.','The payment was cancelled. You were not charged.','Le paiement a été annulé. Aucun débit n’a été effectué.')),1800);return}
   const isPaid=()=>{try{return readFeeLedger(state.profile.memberId)?.months?.[key]?.payment==='Pagado'}catch{return false}};
-  setTimeout(()=>{
+  setTimeout(async()=>{
     payThanks(key,false);
-    let tries=0;
-    const timer=setInterval(async()=>{
-      tries++;
-      if(typeof pullItems==='function')await pullItems().catch(()=>{});
-      if(isPaid()){
-        clearInterval(timer);feeMonth=key;try{sessionStorage.removeItem('corda-pay-month')}catch{}
-        if(role!=='Coach')page='payments';render();payThanks(key,true);
-      }else if(tries>=20){
-        clearInterval(timer);
-        const box=document.getElementById('pay-thanks');
-        if(box){box.innerHTML=`<div class="pay-thanks-card"><h2>${coverText('Pago recibido','Payment received','Paiement reçu')}</h2><p>${coverText('Stripe aún está confirmando. En unos minutos verás el mes como pagado.','Stripe is still confirming. In a few minutes you will see the month as paid.','Stripe confirme encore. Dans quelques minutes, le mois apparaîtra comme payé.')}</p><button type="button" class="btn lime" id="pay-thanks-ok">${coverText('Entendido','Got it','Compris')}</button></div>`;$('#pay-thanks-ok').onclick=()=>box.remove()}
+    const finish=()=>{feeMonth=key;try{sessionStorage.removeItem('corda-pay-month')}catch{}if(role!=='Coach')page='payments';render();payThanks(key,true)};
+    for(let tries=0;tries<40;tries++){
+      if(isPaid()){finish();return}
+      // 1) Confirmación directa con Stripe (rápida): la función le pregunta a Stripe y registra el pago.
+      if(paySid&&typeof cloud!=='undefined'&&cloud&&tries<4){
+        const reply=await cloud.functions.invoke('crear-pago',{body:{session_id:paySid}}).catch(()=>({}));
+        if(reply?.data?.paid){
+          if(/^\d{4}-\d{2}$/.test(String(reply.data.month||'')))key=reply.data.month;
+          try{const l=ensureFeeLedger(state.profile.memberId);l.months[key]={...(l.months[key]||{}),payment:'Pagado',paidOnline:{session:paySid,method:'card',at:new Date().toISOString()}}}catch{}
+          finish();return;
+        }
       }
-    },2500);
-  },1500);
+      // 2) Respaldo: esperar a que el webhook de Stripe lo registre y descargar los datos.
+      if(typeof pullItems==='function')await pullItems().catch(()=>{});
+      if(isPaid()){finish();return}
+      await new Promise(r=>setTimeout(r,1200));
+    }
+    const box=document.getElementById('pay-thanks');
+    if(box){box.innerHTML=`<div class="pay-thanks-card"><h2>${coverText('Pago recibido','Payment received','Paiement reçu')}</h2><p>${coverText('Stripe aún está confirmando. En unos minutos verás el mes como pagado.','Stripe is still confirming. In a few minutes you will see the month as paid.','Stripe confirme encore. Dans quelques minutes, le mois apparaîtra comme payé.')}</p><button type="button" class="btn lime" id="pay-thanks-ok">${coverText('Entendido','Got it','Compris')}</button></div>`;$('#pay-thanks-ok').onclick=()=>box.remove()}
+  },300);
 })();

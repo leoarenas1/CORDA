@@ -48,6 +48,6 @@ Deno.serve(async (req) => {
     { academy_id, member_id, kind: 'fee_month', key: month, data },
     { onConflict: 'academy_id,member_id,kind,key' },
   );
-  if (error) return new Response('Error al guardar', { status: 500 });   // Stripe reintentará
+  if (error) { console.error('Error al guardar el pago:', JSON.stringify(error)); return new Response('Error al guardar', { status: 500 }); }   // Stripe reintentará
   return new Response('ok');
 });

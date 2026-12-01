@@ -59,6 +59,8 @@ Mientras se termina cada fase, lo que todavía no está en Supabase sigue guard�
 | `13_estado_fisico.sql` | El jugador guarda su chequeo de estado físico (sueño, energía, dolor, molestias); lo ven su coach y su tutor. |
 | `14_borrar_cuenta.sql` | «Borrar mi cuenta» desde Mi perfil: borra la cuenta y los datos de la persona. El dueño de la academia no puede borrarse solo. |
 | `15_proteger_member_id.sql` | Nadie puede cambiarse el `memberId` de su perfil (evita hacerse pasar por otro jugador). |
+| `27_importe_solo_coach.sql` | El jugador no puede cambiar el importe de su mensualidad ni marcarse «Pagado»; solo el coach o el servidor (Stripe). Incluye los permisos del servidor para `items`. |
+| `pruebas_importe_solo_coach.sql` | Pruebas del ajuste 27 con datos inventados (se deshacen solas). |
 
 ## Avisos al teléfono (notificaciones push)
 - `22_avisos_telefono.sql`: tablas (`push_subscriptions`, `push_sent`, `push_config`) y las funciones `register_push` / `unregister_push`.
