@@ -44,8 +44,6 @@ Deno.serve(async (req) => {
       mode: 'payment',
       success_url: `${APP}/?pago=ok`,
       cancel_url: `${APP}/?pago=cancelado`,
-      client_reference_id: `${me.academy_id}|${member_id}|${month}`,
-      'payment_method_types[0]': 'card',
       'line_items[0][quantity]': '1',
       'line_items[0][price_data][currency]': 'mxn',
       'line_items[0][price_data][unit_amount]': String(Math.round(amount * 100)),
@@ -60,7 +58,10 @@ Deno.serve(async (req) => {
       body: form,
     });
     const session = await res.json();
-    if (!res.ok || !session.url) return json({ error: 'No se pudo abrir el pago. Intenta de nuevo.' }, 502);
+    if (!res.ok || !session.url) {
+      console.error('Stripe rechazó la sesión:', res.status, JSON.stringify(session?.error || session));
+      return json({ error: 'No se pudo abrir el pago. Intenta de nuevo.', detalle: session?.error?.message || null }, 502);
+    }
     return json({ url: session.url });
   } catch (_e) {
     return json({ error: 'Ocurrió un error. Intenta de nuevo.' }, 500);

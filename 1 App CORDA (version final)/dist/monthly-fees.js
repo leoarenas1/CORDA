@@ -82,7 +82,8 @@ function bindFees(){
     card.disabled=true;
     try{
       const {data,error}=await cloud.functions.invoke('crear-pago',{body:{member_id:state.profile.memberId,month:key}});
-      if(error||!data?.url){toast(data?.error||'No se pudo abrir el pago. Intenta de nuevo.');card.disabled=false;return}
+      if(error||!data?.url){let msg=data?.error;if(!msg&&error?.context?.json){try{const j=await error.context.json();msg=j?.error;if(j?.detalle)msg+=' ('+j.detalle+')'}catch{}}toast(msg||(error?.name==='FunctionsFetchError'?'No se pudo conectar con el servicio de pagos.':'No se pudo abrir el pago. Intenta de nuevo.'));card.disabled=false;return}
+      try{sessionStorage.setItem('corda-pay-month',key)}catch{}
       location.href=data.url;
     }catch{toast('No se pudo abrir el pago. Intenta de nuevo.');card.disabled=false}
   };
@@ -112,15 +113,41 @@ function bindFees(){
   };
 }
 
-// Al volver de Stripe (?pago=ok) se avisa y se actualizan los datos: el mes se marca «Pagado» cuando Stripe confirma.
+// Al volver de Stripe (?pago=ok): pantalla de «Confirmando…» que pasa sola a «¡Gracias por pagar!» cuando Stripe avisa a CORDA.
+function payThanks(key,paid){
+  let box=document.getElementById('pay-thanks');
+  if(!box){box=document.createElement('div');box.id='pay-thanks';box.className='pay-thanks';box.setAttribute('role','dialog');box.setAttribute('aria-live','polite');document.body.appendChild(box)}
+  const mes=dateLabel(key+'-01',{month:'long',year:'numeric'});
+  if(!paid){
+    box.innerHTML=`<div class="pay-thanks-card"><span class="pay-spin" aria-hidden="true"></span><h2>Confirmando tu pago…</h2><p>Un momento, estamos registrando tu mensualidad de ${esc(mes)}.</p></div>`;
+    return;
+  }
+  const bits=Array.from({length:36},(_,n)=>`<i style="--x:${Math.round(Math.random()*100)}%;--d:${(Math.random()*0.6).toFixed(2)}s;--t:${(1.8+Math.random()*1.4).toFixed(2)}s;--c:${['#C8F03C','#1E6B4F','#F7F4EC'][n%3]};--r:${Math.round(Math.random()*360)}deg"></i>`).join('');
+  box.innerHTML=`<div class="pay-confetti" aria-hidden="true">${bits}</div><div class="pay-thanks-card done"><span class="pay-check" aria-hidden="true">✓</span><h2>¡Gracias por pagar este mes!</h2><p>Tu mensualidad de ${esc(mes)} quedó <b>pagada</b>. Nos vemos en la cancha.</p><button type="button" class="btn lime" id="pay-thanks-ok">Listo</button></div>`;
+  $('#pay-thanks-ok').onclick=()=>box.remove();
+}
 (function(){
   const result=new URLSearchParams(location.search).get('pago');
   if(!result)return;
   history.replaceState(null,'',location.pathname);
+  let key='';try{key=sessionStorage.getItem('corda-pay-month')||''}catch{}
+  if(!/^\d{4}-\d{2}$/.test(key))key=localDay().slice(0,7);
+  if(result!=='ok'){setTimeout(()=>toast('El pago se canceló. No se hizo ningún cargo.'),1800);return}
+  const isPaid=()=>{try{return readFeeLedger(state.profile.memberId)?.months?.[key]?.payment==='Pagado'}catch{return false}};
   setTimeout(()=>{
-    if(result==='ok'){
-      toast('Pago recibido. En unos segundos verás el mes como pagado.');
-      [4000,10000].forEach(ms=>setTimeout(()=>{if(typeof pullItems==='function')pullItems().then(()=>render())},ms));
-    }else toast('El pago se canceló. No se hizo ningún cargo.');
-  },1800);
+    payThanks(key,false);
+    let tries=0;
+    const timer=setInterval(async()=>{
+      tries++;
+      if(typeof pullItems==='function')await pullItems().catch(()=>{});
+      if(isPaid()){
+        clearInterval(timer);feeMonth=key;try{sessionStorage.removeItem('corda-pay-month')}catch{}
+        if(role!=='Coach')page='payments';render();payThanks(key,true);
+      }else if(tries>=20){
+        clearInterval(timer);
+        const box=document.getElementById('pay-thanks');
+        if(box){box.innerHTML='<div class="pay-thanks-card"><h2>Pago recibido</h2><p>Stripe aún está confirmando. En unos minutos verás el mes como pagado.</p><button type="button" class="btn lime" id="pay-thanks-ok">Entendido</button></div>';$('#pay-thanks-ok').onclick=()=>box.remove()}
+      }
+    },2500);
+  },1500);
 })();
