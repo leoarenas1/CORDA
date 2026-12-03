@@ -43,12 +43,10 @@ html,body{background:#0F3B2C}
   --shadow-card:0 6px 20px rgba(15,59,44,.10);
 }
 
-/* ---------- Barra lateral / inferior: clara como el encabezado de la web ---------- */
-.sidebar{--ink:#0F3B2C;--ink-muted:#4A5F54;--line:rgba(15,59,44,.14);--accent-text:#1E6B4F;--logo-dot:var(--verde-medio);
-  background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink)}
-.nav button.active{background:#0F3B2C;color:#F4EFE3}
-.nav button:hover{color:#0F3B2C}
-.nav button.active:hover{color:#F4EFE3}
+/* ---------- Barra lateral / inferior: verde oscuro como antes ---------- */
+.sidebar{--surface-deep:#0A2920;--surface-raised:#164A38;--surface:#0F3B2C;--ink:#F4EFE3;--ink-muted:#B4C4B8;--line:#2A5E4A;--accent-text:#C8F03C;--logo-dot:var(--lima);background:var(--verde-noche);color:var(--ink)}
+.nav button.active{background:var(--verde-medio);color:#F4EFE3}
+.nav button:hover{color:#F4EFE3}
 .heading-avatar .avatar{background:rgba(10,41,32,.62);color:#F4EFE3;border-color:#F4EFE3}
 
 /* ---------- Pantalla de inicio: el video sigue igual; lo de alrededor usa la paleta clara ---------- */
@@ -78,3 +76,4 @@ html,body{background:#0F3B2C}
 .shell main .fee-months button[aria-pressed=true] .fee-dot{border-color:#C8F03C;color:#C8F03C}
 html body .bell{background:#0F3B2C;border-color:#0F3B2C;color:#F4EFE3;backdrop-filter:none}
 html body .bell:hover{background:#0A2920}
+
