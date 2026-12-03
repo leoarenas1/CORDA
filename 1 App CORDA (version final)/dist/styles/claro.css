@@ -77,3 +77,8 @@ html,body{background:#0F3B2C}
 html body .bell{background:#0F3B2C;border-color:#0F3B2C;color:#F4EFE3;backdrop-filter:none}
 html body .bell:hover{background:#0A2920}
 
+
+/* ---------- Personas de la academia (jugadores, coaches): sin tarjeta, sobre el fondo ---------- */
+.shell main .card.club-person{background:transparent;border-color:transparent;box-shadow:none;--ink:#F4EFE3;--ink-muted:#D5E0D8;--line:rgba(244,239,227,.35);--surface-deep:rgba(10,41,32,.55);--accent-text:#C8F03C;color:#F4EFE3}
+.shell main .card.club-person .avatar{background:rgba(10,41,32,.62);color:#F4EFE3;border-color:#F4EFE3}
+.shell main .card.club-person .btn:not(.lime){background:rgba(10,41,32,.55);border-color:rgba(244,239,227,.45);color:#F4EFE3}
