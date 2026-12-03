@@ -26,13 +26,13 @@
   --card-ink-muted:#4A5F54;
   --claro-fondo:radial-gradient(120% 90% at 50% 0%,#FBFBF9 0%,#F1F3F0 55%,#E4E8E3 100%);
 }
-html,body{background:#F1F3F0}
-.shell{background:var(--claro-fondo)}
+html,body{background:#0F3B2C}
+.shell{background:#0F3B2C}
 
 /* ---------- Zonas que siguen oscuras (video o foto de fondo): textos claros ---------- */
-.shell:has(.academy-backdrop,.app-backdrop) main{
+.shell main{
   --ink:#F4EFE3;--ink-muted:#D5E0D8;--accent-text:#C8F03C;--line:rgba(244,239,227,.28);--logo-dot:var(--lima);--danger:#FF9A8C;--focus-ring:#C8F03C;color:var(--ink)}
-.shell:has(.academy-backdrop,.app-backdrop) .topbar{--ink:#F4EFE3;--ink-muted:#D5E0D8;--line:rgba(244,239,227,.2);--logo-dot:var(--lima);--accent-text:#C8F03C;color:var(--ink)}
+.shell .topbar{background:#0F3B2C;border-bottom-color:rgba(244,239,227,.16);--ink:#F4EFE3;--ink-muted:#D5E0D8;--line:rgba(244,239,227,.2);--logo-dot:var(--lima);--accent-text:#C8F03C;color:var(--ink)}
 .player-banner,.club-cover,.next-photo{--ink:#F4EFE3;--ink-muted:#D5E0D8;--accent-text:#C8F03C;--line:rgba(244,239,227,.3);--logo-dot:var(--lima)}
 
 /* ---------- Tarjetas: blancas con borde suave ---------- */
@@ -62,8 +62,8 @@ html,body{background:#F1F3F0}
 .welcome-social a{background:rgba(251,251,249,.92);border-color:rgba(255,255,255,.7);color:#0F3B2C}
 .welcome-social a:hover{border-color:#0F3B2C}
 .welcome select,.welcome .langpick select{background:rgba(251,251,249,.92);color:#0F3B2C;border-color:rgba(255,255,255,.7)}
-.cover-language{background:rgba(251,251,249,.92);border-color:rgba(255,255,255,.7);--ink:#0F3B2C;--ink-muted:#4A5F54;color:#0F3B2C}
-.cover-language select{color:#0F3B2C}
+.cover-language{background:var(--verde-noche);border-color:#2A5E4A;--ink:#F4EFE3;--ink-muted:#B4C4B8;color:#F4EFE3}
+.cover-language select{color:#F4EFE3}
 .welcome .cover-language select{background:transparent;border:0}
 .welcome-footer,.welcome-scroll{--ink:#F4EFE3;--ink-muted:#E3EAE5;color:#F4EFE3}
 .access-panel{--ink:#0F3B2C;--ink-muted:#4A5F54;--line:rgba(15,59,44,.2);--logo-dot:var(--verde-medio);--accent-text:#1E6B4F;--danger:#B42318;--surface-deep:#EEF1ED;--surface-raised:#FFFFFF;
