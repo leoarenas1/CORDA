@@ -7,8 +7,8 @@
 //   · se sube al perfil de Supabase (profiles.details.consent) como constancia;
 //   · si la versión cambia, la app vuelve a pedir la aceptación (consentGate).
 const LEGAL={
-  version:'2026-11-09b',
-  fecha:'9 de noviembre de 2026',
+  version:'2026-12-04',
+  fecha:'4 de diciembre de 2026',
   responsable:'Leonardo Dominic Arenas Valencia, fundador de CORDA',
   domicilio:'Calle Durero 5260, Eucalipto Vallarta, C.P. 45020, Zapopan, Jalisco',
   correo:'info@cordatenis.com',       // el mismo que ya aparece en el pie de la app
@@ -48,7 +48,12 @@ const LEGAL_DOCS={
 <li>Enviarte avisos del servicio (confirmación de correo, recuperar contraseña) y generar tu archivo de calendario.</li>
 <li>Mantener la seguridad de la plataforma y atender tus solicitudes.</li>
 </ul>
-<p><b>Finalidades adicionales:</b> ninguna por ahora. No usamos tus datos para publicidad ni los vendemos. Si algún día lo hiciéramos, te lo avisaríamos y te pediríamos permiso aparte.</p>
+<p><b>Finalidades adicionales</b> (no son necesarias para usar CORDA):</p>
+<ul>
+<li><b>Estadísticas del tenis.</b> Con tus datos deportivos, sin tu nombre, armamos cifras generales: por ejemplo, cuántos jugadores entrenan por nivel o por ciudad, o qué raquetas se usan más. Esas cifras pueden compartirse con marcas deportivas, torneos, federaciones y patrocinadores para que conozcan mejor a los jugadores y sus necesidades. Nadie puede saber quién eres a partir de ellas.</li>
+<li><b>Oportunidades para ti.</b> Si una marca o patrocinador quiere conocer o contactar jugadores con cierto perfil (por ejemplo, para una campaña, un patrocinio o un descuento), CORDA puede avisarte y presentar tu perfil deportivo <b>solo si tú lo aceptas en ese momento</b>. Sin tu «sí» no se comparte tu nombre ni tus datos de contacto.</li>
+</ul>
+<p>Nunca usamos para esto tus datos de bienestar, tus comprobantes de pago ni tus datos de contacto. Con los jugadores menores de 18 años, solo se usan cifras sin nombre; compartir su perfil con una marca siempre requiere el permiso de su madre, padre o tutor. No vendemos tus datos personales. Estas finalidades no te cuestan nada ni cambian tu servicio: si prefieres que tus datos no se usen así, escríbenos a <a href="mailto:${LEGAL.correo}">${LEGAL.correo}</a> y los excluimos, sin perder tu cuenta. Puedes cambiar de opinión cuando quieras.</p>
 
 <h3>4. Quién puede ver tus datos</h3>
 <ul>
@@ -56,7 +61,8 @@ const LEGAL_DOCS={
 <li><b>Tu tutor:</b> si eres menor, la madre, padre o tutor vinculado ve lo de su jugador.</li>
 <li><b>Otras personas de tu academia</b> (sección Mi academia): tu nombre, tu rol y tu foto de perfil. Tu correo, teléfono y descripción solo aparecen si tú decides añadirlos. Tu meta, tu fecha de nacimiento, tus encuestas y tus pagos no se muestran.</li>
 <li><b>Comprobantes de clases particulares:</b> solo los ve el coach al que se los envías.</li>
-<li><b>Nadie más.</b> No vendemos ni cedemos tus datos a terceros con fines comerciales.</li>
+<li><b>Marcas y patrocinadores:</b> solo reciben cifras generales sin nombre. Tu perfil con nombre solo llega a una marca si tú lo autorizas en ese momento (ver «Finalidades adicionales»).</li>
+<li><b>Nadie más.</b> No vendemos tus datos personales.</li>
 </ul>
 
 <h3>5. Proveedores que nos ayudan a operar</h3>
