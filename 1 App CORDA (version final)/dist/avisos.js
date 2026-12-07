@@ -105,7 +105,7 @@
     const rows = items.map(x => `<li><button type="button" class="aviso is-${x.tone}${r.has(x.id) ? '' : ' is-new'}" data-aviso="${x.id.replace(/"/g, '&quot;')}"><span class="aviso-ic">${svg(x.icon, 20)}</span><span class="aviso-tx"><b>${esc(x.title)}</b>${x.text ? `<small>${esc(x.text)}</small>` : ''}</span></button></li>`).join('');
     const el = document.createElement('div'); el.id = 'avisos'; el.className = 'avisos';
     el.innerHTML = `<div class="avisos-back" data-avisos-close></div><section class="avisos-panel" role="dialog" aria-label="Avisos"><header><h2>Avisos</h2><button type="button" class="avisos-x" data-avisos-close aria-label="Cerrar">×</button></header>${rows ? `<ul class="avisos-list">${rows}</ul>` : `<div class="avisos-empty">${svg('check', 30)}<b>Todo al día</b><small>Cuando haya algo nuevo, lo verás aquí.</small></div>`}<div id="avisos-push"></div></section>`;
-    document.body.append(el); document.getElementById('bell')?.setAttribute('aria-expanded', 'true');
+    document.body.append(el); try { if (typeof translateElement === 'function') translateElement(el); } catch {} document.getElementById('bell')?.setAttribute('aria-expanded', 'true');
     el.querySelector('.avisos-x')?.focus();
     pushRow();
   }

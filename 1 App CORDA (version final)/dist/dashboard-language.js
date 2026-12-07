@@ -711,6 +711,137 @@ Cambiar comprobante|Change receipt|Changer le justificatif
 Tu comprobante está en revisión. Tu academia lo confirmará y el mes quedará pagado.|Your receipt is under review. Your academy will confirm it and the month will be marked as paid.|Votre justificatif est en cours de vérification. Votre académie le confirmera et le mois sera marqué comme payé.
 Haz tu transferencia con tu matrícula como concepto y sube aquí tu comprobante. Tu academia lo revisa y lo confirma.|Make your transfer with your enrollment code as the reference and upload your receipt here. Your academy reviews and confirms it.|Faites votre virement avec votre matricule comme motif et joignez ici votre justificatif. Votre académie le vérifie et le confirme.
 JPG, PNG o PDF|JPG, PNG or PDF|JPG, PNG ou PDF
+Dueño|Owner|Propriétaire
+Resumen de toda la academia|Overview of the whole academy|Vue d’ensemble de toute l’académie
+Cobranza, asistencia, jugadores en riesgo y uso de la app por coach.|Collections, attendance, players at risk and app use by coach.|Encaissements, présence, joueurs à risque et usage de l’app par coach.
+Abrir vista del dueño|Open owner view|Ouvrir la vue propriétaire
+Jugadores al día|Players up to date|Joueurs à jour
+últimos 7 días|last 7 days|7 derniers jours
+días seguidos|days in a row|jours d’affilée
+Deja una nota hoy para no perder tu racha|Leave a note today to keep your streak|Laissez une note aujourd’hui pour garder votre série
+Nota rápida|Quick note|Note rapide
+Ver y recordar →|View and remind →|Voir et relancer →
+por cobrar|to collect|à encaisser
+Por cobrar|To collect|À encaisser
+Aún sin evaluación. Abre la ficha para escribir la primera.|No evaluation yet. Open the profile to write the first one.|Pas encore d’évaluation. Ouvrez la fiche pour écrire la première.
+Aquí verás lo que cobras por tus clases particulares. Añade a quienes toman clases contigo.|Here you’ll see what you charge for your private lessons. Add the players who take lessons with you.|Vous verrez ici ce que vous encaissez pour vos cours particuliers. Ajoutez les joueurs qui prennent des cours avec vous.
+Añadir jugadores|Add players|Ajouter des joueurs
+Torneos de mis jugadores|My players’ tournaments|Tournois de mes joueurs
+Elegir mis jugadores|Choose my players|Choisir mes joueurs
+Elige los jugadores que sigues y aquí verás solo sus torneos, del más cercano al más lejano.|Choose the players you follow and you’ll see only their tournaments here, from nearest to farthest.|Choisissez les joueurs que vous suivez et vous ne verrez ici que leurs tournois, du plus proche au plus lointain.
+Entrada fácil|Easy start|Démarrage facile
+Suma a toda tu academia en minutos|Bring your whole academy in minutes|Ajoutez toute votre académie en quelques minutes
+Pega tu lista desde Excel y manda a cada familia su código por WhatsApp.|Paste your list from Excel and send each family their code on WhatsApp.|Collez votre liste depuis Excel et envoyez à chaque famille son code par WhatsApp.
+Invitar por WhatsApp|Invite on WhatsApp|Inviter par WhatsApp
+Con detalles a pulir|Details to polish|Détails à peaufiner
+Falta de datos|Missing data|Données manquantes
+Sin chequeos en 3 días|No check-ins in 3 days|Aucun suivi depuis 3 jours
+Ver seguimiento ↗|View progress ↗|Voir le suivi ↗
+Personal y tutores|Staff and guardians|Équipe et tuteurs
+Mensualidades de tu academia|Your academy’s monthly fees|Mensualités de votre académie
+Mensualidad de|Monthly fee for|Mensualité de
+Al corriente|Up to date|À jour
+Círculo lleno: todos pagaron. A medias: pagó una parte. Toca un mes para ver quién pagó.|Full circle: everyone paid. Half: part paid. Tap a month to see who paid.|Cercle plein : tout le monde a payé. À moitié : une partie a payé. Touchez un mois pour voir qui a payé.
+Añadir WhatsApp|Add WhatsApp|Ajouter WhatsApp
+Ver pagos|View payments|Voir les paiements
+Sin importe definido|No amount set|Aucun montant défini
+El recordatorio se abre en tu WhatsApp con el mensaje ya escrito; tú decides si lo envías. Para jugadores menores, guarda el WhatsApp de su tutor en la ficha.|The reminder opens in your WhatsApp with the message already written; you decide whether to send it. For minors, save their guardian’s WhatsApp in the profile.|Le rappel s’ouvre dans votre WhatsApp avec le message déjà rédigé ; vous décidez de l’envoyer ou non. Pour les mineurs, enregistrez le WhatsApp de leur tuteur dans la fiche.
+Vista del dueño|Owner view|Vue propriétaire
+← Panel|← Dashboard|← Tableau
+Asistencia|Attendance|Présence
+Asistencia · 14 días|Attendance · 14 days|Présence · 14 jours
+Cobranza · últimos 6 meses|Collections · last 6 months|Encaissements · 6 derniers mois
+Cobrado|Collected|Encaissé
+Ver y recordar pagos|View and remind payments|Voir et relancer les paiements
+Descargar cobranza (CSV)|Download collections (CSV)|Télécharger les encaissements (CSV)
+Retención|Retention|Fidélisation
+Jugadores en riesgo de irse|Players at risk of leaving|Joueurs à risque de partir
+Nadie con señales de alerta por ahora.|Nobody showing warning signs for now.|Personne ne montre de signes d’alerte pour l’instant.
+Uso de la app por coach|App use by coach|Usage de l’app par coach
+Cómo pagar y subir comprobante ↗|How to pay and upload proof ↗|Comment payer et envoyer le justificatif ↗
+Aún sin entrenamientos registrados|No training sessions recorded yet|Aucun entraînement enregistré pour l’instant
+último chequeo|last check-in|dernier suivi
+Racha de chequeos|Check-in streak|Série de suivis
+días seguidos cuidándose|days in a row taking care|jours d’affilée à se soigner
+Ver agenda ↗|View schedule ↗|Voir l’agenda ↗
+Asistencia, preparación y cómo se siente, molestias, objetivos, torneos, las notas del coach y la mensualidad. Lo ven su coach, su academia y los tutores vinculados con el código de la academia.|Attendance, preparation and how they feel, discomfort, goals, tournaments, the coach’s notes and the monthly fee. Their coach, their academy and the guardians linked with the academy code can see it.|Présence, préparation et ressenti, gênes, objectifs, tournois, notes du coach et mensualité. Leur coach, leur académie et les tuteurs liés avec le code de l’académie peuvent les voir.
+Leer el aviso de privacidad|Read the privacy notice|Lire l’avis de confidentialité
+Para familias|For families|Pour les familles
+Tips y artículos|Tips and articles|Conseils et articles
+Qué hacer antes de entrenar, antes de un partido, al comer, al dormir y al platicar. Toca cada momento.|What to do before training, before a match, when eating, sleeping and talking. Tap each moment.|Que faire avant l’entraînement, avant un match, en mangeant, en dormant et en parlant. Touchez chaque moment.
+Antes de entrenar|Before training|Avant l’entraînement
+Comida, agua y mochila|Food, water and bag|Repas, eau et sac
+Una comida con carbohidratos (arroz, pasta, pan, avena, fruta) unas 3 a 4 horas antes; si queda poco tiempo, un snack ligero.|A meal with carbohydrates (rice, pasta, bread, oats, fruit) about 3 to 4 hours before; if there’s little time, a light snack.|Un repas avec des glucides (riz, pâtes, pain, avoine, fruits) environ 3 à 4 heures avant ; s’il reste peu de temps, une collation légère.
+Que lleve agua y la tome desde antes de empezar: los niños y adolescentes se sobrecalientan y se deshidratan más rápido que los adultos.|Have them bring water and drink it before starting: children and teens overheat and dehydrate faster than adults.|Qu’il emporte de l’eau et boive avant de commencer : les enfants et les adolescents surchauffent et se déshydratent plus vite que les adultes.
+Dejen la mochila lista la noche anterior (raqueta, ropa extra, toalla, agua) para llegar con tiempo a calentar y sin prisas.|Pack the bag the night before (racket, extra clothes, towel, water) to arrive in time to warm up without rushing.|Préparez le sac la veille (raquette, vêtements de rechange, serviette, eau) pour arriver à temps pour s’échauffer sans se presser.
+Antes de un partido|Before a match|Avant un match
+Nada nuevo el día del torneo: ni comidas, ni bebidas, ni suplementos que no haya probado en entrenamientos.|Nothing new on tournament day: no foods, drinks or supplements they haven’t tried in training.|Rien de nouveau le jour du tournoi : ni repas, ni boissons, ni compléments qu’il n’a pas essayés à l’entraînement.
+Una rutina siempre igual (comer, calentar, descansar) ayuda a bajar los nervios; los coaches la repiten partido tras partido.|A routine that is always the same (eat, warm up, rest) helps calm nerves; coaches repeat it match after match.|Une routine toujours identique (manger, s’échauffer, se reposer) aide à calmer les nerfs ; les coachs la répètent match après match.
+Limita la cafeína (refrescos de cola, bebidas energéticas) antes y después de jugar.|Limit caffeine (colas, energy drinks) before and after playing.|Limitez la caféine (sodas, boissons énergisantes) avant et après le jeu.
+Un mensaje corto y sin indicaciones técnicas: «disfruta, me encanta verte jugar».|A short message with no technical instructions: “enjoy it, I love watching you play”.|Un message court, sans consignes techniques : « profite, j’adore te voir jouer ».
+Pequeñas cargas de energía|Small energy boosts|Petits apports d’énergie
+Snacks pequeños y conocidos (plátano, fruta, un sándwich ligero) y agua a sorbos frecuentes, sin esperar a tener sed.|Small, familiar snacks (banana, fruit, a light sandwich) and frequent sips of water, without waiting to feel thirsty.|Petites collations connues (banane, fruit, sandwich léger) et eau par petites gorgées fréquentes, sans attendre d’avoir soif.
+Busquen sombra y un lugar tranquilo para descansar; evita revisar con él cada punto del partido anterior.|Find shade and a quiet place to rest; avoid going over every point of the previous match with them.|Cherchez de l’ombre et un endroit calme pour se reposer ; évitez de revoir avec lui chaque point du match précédent.
+Desde la grada, aplaude los buenos puntos de ambos y evita dar indicaciones: en la cancha decide el jugador.|From the stands, applaud good points from both sides and avoid giving instructions: on court, the player decides.|Depuis les gradins, applaudissez les beaux points des deux côtés et évitez de donner des consignes : sur le court, c’est le joueur qui décide.
+Después de entrenar o jugar|After training or playing|Après l’entraînement ou le match
+Recuperar y escuchar|Recover and listen|Récupérer et écouter
+Pronto después, una comida con proteína y carbohidratos (pollo con arroz, huevo con pan, yogur con fruta) más agua para recuperarse.|Soon after, a meal with protein and carbohydrates (chicken with rice, egg with bread, yogurt with fruit) plus water to recover.|Peu après, un repas avec protéines et glucides (poulet avec riz, œuf avec pain, yaourt avec fruits) et de l’eau pour récupérer.
+En el camino a casa, primero escucha y deja que sea tu jugador quien decida de qué hablar. El análisis del partido, mejor otro día (muchos expertos sugieren esperar unas 24 horas).|On the way home, listen first and let your player decide what to talk about. Match analysis is better another day (many experts suggest waiting about 24 hours).|Sur le chemin du retour, écoutez d’abord et laissez votre joueur choisir de quoi parler. L’analyse du match, mieux vaut un autre jour (beaucoup d’experts conseillent d’attendre environ 24 heures).
+Después de un mal partido, valora el esfuerzo y la actitud antes que el marcador.|After a bad match, value the effort and attitude before the score.|Après un mauvais match, valorisez l’effort et l’attitude avant le score.
+Dormir y descansar|Sleep and rest|Dormir et se reposer
+La mitad del entrenamiento|Half of training|La moitié de l’entraînement
+Para su edad se recomiendan 8 a 10 h (13 a 18 años) de sueño al día, según la Academia Americana de Medicina del Sueño.|For their age, 8 to 10 hours (ages 13 to 18) of sleep a day are recommended, according to the American Academy of Sleep Medicine.|À leur âge, 8 à 10 h (13 à 18 ans) de sommeil par jour sont recommandées, selon l’Académie américaine de médecine du sommeil.
+Mantén el mismo horario también en fin de semana, y que la víspera de un torneo sea una noche tranquila.|Keep the same schedule on weekends too, and make the night before a tournament a calm one.|Gardez les mêmes horaires le week-end aussi, et que la veille d’un tournoi soit une soirée tranquille.
+Dormir poco se nota en la atención, el ánimo y el rendimiento: si hay varios días seguidos de poco sueño, díselo al coach.|Little sleep shows in focus, mood and performance: if there are several days in a row of little sleep, tell the coach.|Peu de sommeil se voit sur l’attention, l’humeur et la performance : s’il y a plusieurs jours de suite de manque de sommeil, dites-le au coach.
+Cómo hablar con tu jugador|How to talk with your player|Comment parler avec votre joueur
+Preguntas que abren la plática|Questions that open the conversation|Des questions qui ouvrent la conversation
+Mejor «¿qué fue lo que más disfrutaste hoy?» o «¿qué quieres mejorar?» que «¿por qué fallaste esa bola?».|Better “what did you enjoy most today?” or “what do you want to improve?” than “why did you miss that ball?”.|Mieux vaut « qu’est-ce que tu as le plus aimé aujourd’hui ? » ou « qu’est-ce que tu veux améliorer ? » que « pourquoi as-tu raté cette balle ? ».
+Reconoce lo que sí depende de él (esfuerzo, actitud, constancia) más que el resultado.|Recognize what does depend on them (effort, attitude, consistency) more than the result.|Reconnaissez ce qui dépend de lui (effort, attitude, constance) plus que le résultat.
+Deja los consejos técnicos al coach: tu papel es ser la persona que lo apoya pase lo que pase.|Leave technical advice to the coach: your role is to be the person who supports them no matter what.|Laissez les conseils techniques au coach : votre rôle est d’être la personne qui le soutient quoi qu’il arrive.
+Basado en:|Based on:|Basé sur :
+Academia Americana de Medicina del Sueño|American Academy of Sleep Medicine|Académie américaine de médecine du sommeil
+Declaración de expertos ITF/WTA/ATP sobre nutrición en tenis (2025)|ITF/WTA/ATP expert statement on nutrition in tennis (2025)|Déclaration d’experts ITF/WTA/ATP sur la nutrition dans le tennis (2025)
+USTA, entrevista a un coach|USTA, interview with a coach|USTA, entretien avec un coach
+. Son sugerencias generales, no consejos médicos; ante molestias o dudas de alimentación, consulta a un profesional.|. These are general suggestions, not medical advice; for discomfort or nutrition questions, consult a professional.|. Ce sont des suggestions générales, pas des conseils médicaux ; en cas de gêne ou de doute sur l’alimentation, consultez un professionnel.
+Próximos 14 días|Next 14 days|14 prochains jours
+Mañana|Tomorrow|Demain
+Pendiente de asignar|To be assigned|À attribuer
+Pendiente de configurar|To be set up|À configurer
+Para las clases particulares que pagas directo al coach. No cuentan para la mensualidad de la academia.|For private lessons you pay directly to the coach. They don’t count toward the academy’s monthly fee.|Pour les cours particuliers que vous payez directement au coach. Ils ne comptent pas dans la mensualité de l’académie.
+Pídele al coach su cuenta o CLABE y transfiérele el importe de la clase.|Ask the coach for their account or CLABE and transfer the lesson amount.|Demandez au coach son compte ou sa CLABE et virez-lui le montant du cours.
+el nombre del jugador y la fecha de la clase|the player’s name and the lesson date|le nom du joueur et la date du cours
+Subir comprobante de clase particular|Upload proof for a private lesson|Envoyer le justificatif d’un cours particulier
+Mensualidades|Monthly fees|Mensualités
+Avisos|Notices|Avis
+Cerrar|Close|Fermer
+Todo al día|All caught up|Tout est à jour
+Cuando haya algo nuevo, lo verás aquí.|When there’s something new, you’ll see it here.|Quand il y aura du nouveau, vous le verrez ici.
+Comprobante por confirmar|Proof to confirm|Justificatif à confirmer
+con tarjeta|by card|par carte
+Mensualidad pendiente|Monthly fee pending|Mensualité en attente
+Tu comprobante está en revisión|Your proof is under review|Votre justificatif est en cours de vérification
+El coach lo confirmará.|The coach will confirm it.|Le coach le confirmera.
+Míralo en Inicio, en «Su mes».|See it on Home, under “Their month”.|Consultez-le sur l’accueil, dans « Son mois ».
+Responde «¿Cómo amaneces hoy?»|Answer “How are you feeling today?”|Répondez à « Comment vous sentez-vous aujourd’hui ? »
+Son 30 segundos y tu coach ajusta la carga.|It takes 30 seconds and your coach adjusts the load.|Cela prend 30 secondes et votre coach ajuste la charge.
+Tu coach dejó una evaluación|Your coach left an evaluation|Votre coach a laissé une évaluation
+Mira qué mejoró y tu siguiente ajuste.|See what improved and your next adjustment.|Voyez ce qui s’est amélioré et votre prochain ajustement.
+Responde hoy para no perderla.|Answer today so you don’t lose it.|Répondez aujourd’hui pour ne pas la perdre.
+Aviso de la academia|Academy notice|Annonce de l’académie
+Del tablón de tu academia.|From your academy’s noticeboard.|Du tableau d’affichage de votre académie.
+Avisos en tu teléfono|Notices on your phone|Avis sur votre téléphone
+Avisos activados|Notices on|Avis activés
+Avisos bloqueados|Notices blocked|Avis bloqués
+Avisos no disponibles aquí|Notices not available here|Avis indisponibles ici
+Avisos en tu iPhone|Notices on your iPhone|Avis sur votre iPhone
+Activar|Turn on|Activer
+Desactivar|Turn off|Désactiver
+Te recordamos el chequeo y tus entrenamientos.|We remind you of your check-in and your training.|Nous vous rappelons votre suivi et vos entraînements.
+Te avisamos si un jugador necesita atención y de comprobantes por confirmar.|We let you know if a player needs attention and about proofs to confirm.|Nous vous prévenons si un joueur a besoin d’attention et des justificatifs à confirmer.
+Te avisamos de cambios de sesión y de la mensualidad.|We let you know about session changes and the monthly fee.|Nous vous prévenons des changements de séance et de la mensualité.
+Te llegan a este teléfono, aunque CORDA esté cerrada.|They reach this phone even when CORDA is closed.|Ils arrivent sur ce téléphone, même quand CORDA est fermée.
+Este navegador los tiene bloqueados. Actívalos en los ajustes del sitio y vuelve a abrir CORDA.|This browser has them blocked. Turn them on in the site settings and reopen CORDA.|Ce navigateur les bloque. Activez-les dans les réglages du site et rouvrez CORDA.
+Abre CORDA desde su ícono en la pantalla de inicio para poder activarlos.|Open CORDA from its icon on the home screen to turn them on.|Ouvrez CORDA depuis son icône sur l’écran d’accueil pour les activer.
 Hasta 1.5 MB|Up to 1.5 MB|Jusqu’à 1,5 Mo`.split('\n').map(row=>{const [es,en,fr]=row.split('|');return [es,[en,fr]]}));
 // Free text typed by members. Fields picked from fixed option lists are left out
 // on purpose: those values are interface copy and should still be translated.
@@ -749,7 +880,38 @@ const dashboardUnits={'por día':['per day','par jour'],'por semana':['per week'
 const dashboardViews={diario:['daily','quotidienne'],semanal:['weekly','hebdomadaire'],mensual:['monthly','mensuelle'],trimestral:['quarterly','trimestrielle'],anual:['yearly','annuelle']};
 const dashboardMoods={'sin energía':['no energy','sans énergie'],'con cansancio':['tired','fatigué'],normal:['normal','normal'],bien:['good','bien'],excelente:['excellent','excellent']};
 const dashboardS=(n,one,many)=>Number(n)===1?one:many;
+const dashboardDay=d=>d==='hoy'?['today','aujourd’hui']:d==='mañana'?['tomorrow','demain']:[d,d];
 const dashboardPatterns=[
+  [/^(.+) pagó su mensualidad$/,(m,i)=>i?`${m[1]} a payé sa mensualité`:`${m[1]} paid their monthly fee`],
+  [/^(.+) necesita atención$/,(m,i)=>i?`${m[1]} a besoin d’attention`:`${m[1]} needs attention`],
+  [/^(.+) necesita tu apoyo$/,(m,i)=>i?`${m[1]} a besoin de votre soutien`:`${m[1]} needs your support`],
+  [/^Seguimiento: (.+)$/,(m,i)=>i?`Suivi : ${m[1]}`:`Follow-up: ${m[1]}`],
+  [/^Hoy tienes (\d+) (sesión|sesiones)$/,(m,i)=>i?`Vous avez ${m[1]} séance${m[1]==1?'':'s'} aujourd’hui`:`You have ${m[1]} session${m[1]==1?'':'s'} today`],
+  [/^Sesión cancelada (.+)$/,(m,i)=>i?`Séance annulée ${dashboardDay(m[1])[1]}`:`Session cancelled ${dashboardDay(m[1])[0]}`],
+  [/^Entrenas (.+) a las (.+)$/,(m,i)=>i?`Vous vous entraînez ${dashboardDay(m[1])[1]} à ${m[2]}`:`You train ${dashboardDay(m[1])[0]} at ${m[2]}`],
+  [/^(.+) entrena (.+) a las (.+)$/,(m,i)=>i?`${m[1]} s’entraîne ${dashboardDay(m[2])[1]} à ${m[3]}`:`${m[1]} trains ${dashboardDay(m[2])[0]} at ${m[3]}`],
+  [/^Hay una evaluación nueva de (.+)$/,(m,i)=>i?`Il y a une nouvelle évaluation de ${m[1]}`:`There’s a new evaluation for ${m[1]}`],
+  [/^Tu racha de (\d+) días sigue viva$/,(m,i)=>i?`Votre série de ${m[1]} jours continue`:`Your ${m[1]}-day streak is still alive`],
+  [/^Torneo (.+)$/,(m,i)=>i?`Tournoi ${dashboardDay(m[1])[1]}`:`Tournament ${dashboardDay(m[1])[0]}`],
+  [/^de (\d+)$/,(m,i)=>i?`sur ${m[1]}`:`of ${m[1]}`],
+  [/^esta semana$/,(m,i)=>i?'cette semaine':'this week'],
+  [/^(\d+) de (\d+)$/,(m,i)=>i?`${m[1]} sur ${m[2]}`:`${m[1]} of ${m[2]}`],
+  [/^(\d+) de (\d+) pagaron$/,(m,i)=>i?`${m[1]} sur ${m[2]} ont payé`:`${m[1]} of ${m[2]} paid`],
+  [/^(\d+) por cobrar$/,(m,i)=>i?`${m[1]} à encaisser`:`${m[1]} to collect`],
+  [/^(\d+) por confirmar$/,(m,i)=>i?`${m[1]} à confirmer`:`${m[1]} to confirm`],
+  [/^(\d+) jugadores? pendientes?$/,(m,i)=>i?`${m[1]} joueur${dashboardS(m[1],'','s')} en attente`:`${m[1]} player${dashboardS(m[1],'','s')} pending`],
+  [/^(\d+) % de (\$[\d,.]+) esperados$/,(m,i)=>i?`${m[1]} % de ${m[2]} attendus`:`${m[1]}% of ${m[2]} expected`],
+  [/^(\d+) de (\d+) registros$/,(m,i)=>i?`${m[1]} sur ${m[2]} enregistrements`:`${m[1]} of ${m[2]} records`],
+  [/^(\d+) de (\d+) con nota hoy\.?$/,(m,i)=>i?`${m[1]} sur ${m[2]} avec une note aujourd’hui.`:`${m[1]} of ${m[2]} with a note today.`],
+  [/^(\d+) de (\d+) invitados$/,(m,i)=>i?`${m[1]} sur ${m[2]} invités`:`${m[1]} of ${m[2]} invited`],
+  [/^Última actividad: (.+)$/,(m,i)=>i?`Dernière activité : ${m[1]}`:`Last activity: ${m[1]}`],
+  [/^Falta dar seguimiento a (.+)\.$/,(m,i)=>i?`Il reste à suivre ${m[1].replace(/ y /,' et ')}.`:`Still to follow up: ${m[1].replace(/ y /,' and ')}.`],
+  [/^Agenda de (.+)$/,(m,i)=>i?`Agenda de ${m[1]}`:`${m[1]}’s schedule`],
+  [/^Cómo va (.+)$/,(m,i)=>i?`Comment va ${m[1]}`:`How ${m[1]} is doing`],
+  [/^Qué ve tu familia de (.+)$/,(m,i)=>i?`Ce que votre famille voit de ${m[1]}`:`What your family sees of ${m[1]}`],
+  [/^Pagos al coach de (.+)$/,(m,i)=>i?`Paiements au coach de ${m[1]}`:`Payments to ${m[1]}’s coach`],
+  [/^Mis pagos de (\d{4})$/,(m,i)=>i?`Mes paiements ${m[1]}`:`My ${m[1]} payments`],
+  [/^Mensualidades de tu academia(.*)$/,(m,i)=>i?`Mensualités de votre académie${m[1]}`:`Your academy’s monthly fees${m[1]}`],
   [/^Tu meta: «([\s\S]*)»\. 100 % = la lograste\.$/,(m,i)=>i?`Votre objectif : «${m[1].replace(/\.$/,'')}». 100 % = vous l’avez atteint.`:`Your goal: “${m[1].replace(/\.$/,'')}”. 100% = you achieved it.`],
   [/^en (\d+) días?$/,(m,i)=>i?`dans ${m[1]} jour${dashboardS(m[1],'','s')}`:`in ${m[1]} day${dashboardS(m[1],'','s')}`],
   [/^Su meta: «([\s\S]*)»\. 100 % = la logró\.$/,(m,i)=>i?`Son objectif : «${m[1]}». 100 % = atteint.`:`Their goal: “${m[1]}”. 100% = achieved.`],
@@ -829,7 +991,7 @@ function translateElement(root){
   while(walk.nextNode())nodes.push(walk.currentNode);
   for(const node of nodes){
     const el=node.parentElement;
-    if(!el||el.closest('textarea,footer:not(.wizard-foot),svg,script,style,#legal-dialog'))continue;
+    if(!el||el.closest('textarea,footer:not(.wizard-foot),script,style,#legal-dialog')||(el.closest('svg')&&!/^(textPath|text|tspan)$/i.test(el.tagName)))continue;
     const next=dashboardText(node.data,mine);
     if(next===node.data)continue;
     if(el.tagName==='OPTION'&&!el.hasAttribute('value'))el.value=node.data.trim();
@@ -855,7 +1017,7 @@ if(typeof MutationObserver!=='undefined'){
     const roots=new Set();
     for(const record of records)for(const added of record.addedNodes){
       const el=added.nodeType===1?added:added.parentElement;
-      const root=el?.closest?.('dialog,#toast,#app');
+      const root=el?.closest?.('dialog,#toast,#app,#avisos');
       if(root&&root.id!=='legal-dialog')roots.add(root);
     }
     roots.forEach(translateElement);
