@@ -14,7 +14,7 @@
     const d = draw ? ' pathLength="1" stroke-dasharray="1 2" stroke-dashoffset="1"' : '';
     return `<svg viewBox="0 0 100 100" focusable="false" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="50" cy="50" r="50"/></clipPath><radialGradient id="${id}g" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#E4FF7A"/><stop offset=".55" stop-color="#C8F03C"/><stop offset="1" stop-color="#93B921"/></radialGradient></defs><circle cx="50" cy="50" r="50" fill="url(#${id}g)"/><g clip-path="url(#${id})" fill="none" stroke="#F4EFE3" stroke-width="6" stroke-linecap="round"><path class="seam"${d} d="M6 18C42 38 42 62 6 82"/><path class="seam"${d} d="M94 18C58 38 58 62 94 82"/></g></svg>`;
   };
-  const word = (cls = '') => `<div class="ci-word ${cls}" role="img" aria-label="CORDA">${[...'CORDA'].map(l => `<span class="cl" aria-hidden="true">${l}</span>`).join('')}<span class="cdot" aria-hidden="true"></span></div>`;
+  const word = (cls = '') => `<div class="ci-word ${cls}" role="img" aria-label="CORDA">${[...'corda'].map(l => `<span class="cl" aria-hidden="true">${l}</span>`).join('')}<span class="cdot" aria-hidden="true"></span></div>`;
   const centerOf = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; };
 
   /* ---------------- Núcleo ---------------- */
@@ -85,7 +85,7 @@
     };
     const start = () => { if (!done) run(c, opts); };
     Promise.race([
-      document.fonts ? document.fonts.load('700 100px "Space Grotesk"') : Promise.resolve(),
+      document.fonts ? document.fonts.load('800 100px "Bricolage Grotesque"') : Promise.resolve(),
       new Promise(r => setTimeout(r, 800))
     ]).then(start, start);
     return c;
@@ -172,7 +172,7 @@
     const { letters, slot, tag, wordEl } = wordParts(c);
     slot.style.opacity = 0;
     const W = innerWidth, H = innerHeight, D = centerOf(slot), fs = fontPx(wordEl), B = { x: W / 2, y: H * .45 };
-    const FONT = `700 ${fs}px "Space Grotesk","Helvetica Neue",Arial,sans-serif`, INK = '#F4EFE3';
+    const FONT = `800 ${fs}px "Bricolage Grotesque","Space Grotesk","Helvetica Neue",Arial,sans-serif`, INK = '#F4EFE3';
     const rnd = (a, b) => a + Math.random() * (b - a);
 
     // 0) Cancha exacta (rectas y ángulos rectos). Se dibuja con «motos de luz»: líneas que corren por la pantalla y dejan su estela.

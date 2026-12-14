@@ -2,7 +2,7 @@
    Solo usa var(--token) de styles/tokens.css. Los únicos px que quedan son
    medidas de maquetación que el brand book no cubre (anchos de columna,
    tamaños de avatar, alturas de mapa o gráfica, cortes responsivos). */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@96,800&family=Space+Grotesk:wght@600;700&display=swap');
 
 /* ============ Base ============ */
 *{box-sizing:border-box}
@@ -34,9 +34,9 @@ a{color:var(--ink);text-underline-offset:4px}
 :where(input,select,textarea):focus{outline:2px solid var(--focus-ring);outline-offset:2px}
 
 /* ============ Logotipo ============ */
-.brand,.welcome-logo,.footer-brand{font-family:var(--font-display);font-weight:700;letter-spacing:var(--logo-tracking);text-transform:uppercase;color:var(--ink);min-width:72px}
+.brand,.welcome-logo,.footer-brand{font-family:var(--font-logo);font-weight:800;font-variation-settings:'opsz' 96;letter-spacing:var(--logo-tracking);text-transform:none;color:var(--ink);min-width:72px}
 .brand{font-size:var(--h2-size);line-height:var(--h2-line)}
-.brand span,.welcome-logo span,.footer-brand span{color:var(--logo-dot)}
+.brand>span,.welcome-logo>span,.footer-brand>span:not(small){color:var(--logo-dot);display:inline-block;width:.2em;height:.2em;border-radius:50%;background:currentColor;margin-left:.06em;overflow:hidden;text-indent:2em;white-space:nowrap;vertical-align:baseline}
 
 /* ============ Íconos ============ */
 .icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -108,7 +108,7 @@ dialog form{margin-top:var(--space-6)}
 .welcome-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% center;z-index:-3}
 .welcome-shade{position:absolute;inset:0;background:color-mix(in srgb,var(--verde-noche) 65%,transparent);z-index:-2}
 .welcome-core{width:100%;max-width:420px;text-align:center}
-.welcome-logo{font-size:var(--display-size);line-height:var(--display-line);letter-spacing:var(--display-tracking)}
+.welcome-logo{font-size:var(--display-size);line-height:var(--display-line)}
 .welcome-slogan{margin-top:var(--space-4);font-size:var(--body-lg-size);line-height:var(--body-lg-line);color:var(--ink)}
 .welcome-actions{display:grid;gap:var(--space-3);max-width:320px;margin:var(--space-12) auto 0}
 .welcome-personal{margin-top:var(--space-6);font-size:var(--small-size);line-height:var(--small-line);color:var(--ink-muted)}
@@ -1873,3 +1873,6 @@ a.welcome-footer__item:hover,button.welcome-footer__item:hover{color:var(--ink);
 .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
 .pay-card label.btn{cursor:pointer;width:auto;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center}
 .pay-card:focus-within label.btn{outline:3px solid #1E6B4F;outline-offset:3px}
+
+/* logo del pie siempre legible sobre el verde oscuro */
+.contact-footer .footer-brand{color:#F4EFE3}.contact-footer .footer-brand>span:not(small){color:#C8F03C}

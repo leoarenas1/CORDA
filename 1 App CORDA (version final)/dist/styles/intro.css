@@ -5,9 +5,9 @@ html.ci-open{overflow:hidden}
 .ci-stage{position:absolute;inset:0;display:grid;place-items:center}
 .ci-center{position:relative;display:grid;justify-items:center;gap:clamp(18px,3vh,32px)}
 /* El nombre se mide con la pantalla: en celular manda el ancho, en computadora el alto */
-.ci-word{display:flex;align-items:baseline;font-weight:700;font-size:clamp(60px,min(19vw,24vh),240px);line-height:1;letter-spacing:-.02em;text-transform:uppercase;color:#F4EFE3}
+.ci-word{display:flex;align-items:baseline;font-family:"Bricolage Grotesque","Space Grotesk","Helvetica Neue",Arial,sans-serif;font-weight:800;font-variation-settings:'opsz' 96;font-size:clamp(60px,min(19vw,24vh),240px);line-height:1;letter-spacing:-.045em;text-transform:none;color:#F4EFE3}
 .ci-word .cl{display:block;padding-top:.06em;opacity:0}
-.cdot{display:block;position:relative;width:.3em;height:.3em;margin-left:.07em;transform-origin:50% 100%}
+.cdot{display:block;position:relative;width:.22em;height:.22em;margin-left:.06em;transform-origin:50% 100%}
 .ci-tag{font:500 clamp(13px,1.6vh + 6px,17px)/20px "DM Sans","Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#B4C4B8;opacity:0;text-align:center}
 .ci-skip{position:absolute;z-index:5;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));background:none;border:1px solid rgba(244,239,227,.28);color:#B4C4B8;border-radius:12px;min-height:40px;padding:0 16px;font:600 14px/20px "DM Sans","Helvetica Neue",Arial,sans-serif;cursor:pointer}
 .ci-skip:hover{color:#F4EFE3;border-color:rgba(244,239,227,.6)}

@@ -34,14 +34,16 @@
   color: var(--ink);
 }
 .sc-wordmark {
-  font-family: var(--font-display);
-  font-weight: 700;
+  font-family: var(--font-logo);
+  font-weight: 800;
+  font-variation-settings: 'opsz' 96;
   font-size: var(--h3-size);
   line-height: var(--h3-line);
   letter-spacing: var(--logo-tracking);
   min-width: 72px;
 }
 .sc-wordmark__dot { color: var(--logo-dot); }
+.sc-wordmark .sc-wordmark__dot { display:inline-block;width:.2em;height:.2em;border-radius:50%;background:currentColor;margin-left:.06em;overflow:hidden;text-indent:2em;white-space:nowrap;vertical-align:baseline; }
 
 /* ---------- Tabs ---------- */
 .sc-tabs {

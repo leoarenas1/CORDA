@@ -57,7 +57,7 @@ function openSobreCorda(tab='mision',from=entry){
 function sobreCorda(){
   document.documentElement.lang='es';
   $('#app').innerHTML=`<div class="sc-page"><div class="sc-screen" data-theme="cancha">
-    <header class="sc-header"><button type="button" class="sc-icon-btn" id="sc-back" aria-label="Volver">${scIcon('back',20)}</button><span class="sc-wordmark" aria-label="CORDA">CORDA<span class="sc-wordmark__dot">.</span></span><span class="sc-header__spacer" aria-hidden="true"></span></header>
+    <header class="sc-header"><button type="button" class="sc-icon-btn" id="sc-back" aria-label="Volver">${scIcon('back',20)}</button><span class="sc-wordmark" aria-label="CORDA">corda<span class="sc-wordmark__dot">.</span></span><span class="sc-header__spacer" aria-hidden="true"></span></header>
     <nav class="sc-tabs" aria-label="Sobre CORDA">${SC_TABS.map(([id,label])=>`<button type="button" class="sc-tab${sobreTab===id?' is-active':''}" data-sc-tab="${id}"${sobreTab===id?' aria-current="page"':''}>${label}</button>`).join('')}</nav>
     <main class="sc-main sc-main--${sobreTab}">${sobreCordaPanel(sobreTab)}</main></div></div>`;
   $('#sc-back').onclick=()=>{entry=sobreReturn;render();window.scrollTo(0,0)};

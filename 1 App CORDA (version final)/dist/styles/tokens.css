@@ -13,7 +13,8 @@
   --marfil:      #F4EFE3;  /* el "blanco" de la marca; #FFFFFF está prohibido como fondo */
 
   /* ---------- Tipografía ---------- */
-  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; /* títulos, cifras, logo */
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif; /* títulos y cifras */
+  --font-logo: "Bricolage Grotesque", "Space Grotesk", "Helvetica Neue", Arial, sans-serif; /* logo «corda.» */
   --font-sans:    "DM Sans", "Helvetica Neue", Arial, sans-serif;       /* texto e interfaz */
 
   /* tamaño / interlineado / peso / tracking */
@@ -28,7 +29,7 @@
   --label-size: 14px;    --label-line: 20px;    --label-weight: 600;
   --small-size: 14px;    --small-line: 20px;    --small-weight: 400;
   --caption-size: 12px;  --caption-line: 16px;  --caption-weight: 500;
-  --logo-tracking: -0.02em;
+  --logo-tracking: -0.045em;
 
   /* ---------- Espaciado (base 4px) ---------- */
   --space-1: 4px;
